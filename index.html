@@ -492,7 +492,7 @@
 
       <div class="settings-group">
         <div class="settings-row">
-          <button id="shuffleNowBtn" class="chip-btn" type="button">خلط وإعادة الجولة</button>
+          <button id="shuffleNowBtn" class="chip-btn" type="button">إعادة الجولة من البداية</button>
         </div>
       </div>
     </div>
@@ -615,16 +615,6 @@
     const cardScaleValue = document.getElementById("cardScaleValue");
     const shuffleNowBtn = document.getElementById("shuffleNowBtn");
 
-    // خلط عشوائي بطريقة Fisher-Yates
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, currentIndex }));
@@ -636,14 +626,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.deck) && parsed.deck.length === CARDS_DATA.length) {
-            deck = parsed.deck;
-            currentIndex = typeof parsed.currentIndex === "number" ? parsed.currentIndex : -1;
+          if (typeof parsed.currentIndex === "number") {
+            deck = [...CARDS_DATA];
+            currentIndex = parsed.currentIndex;
             return;
           }
         }
       } catch (e) {}
-      deck = shuffleArray(CARDS_DATA);
+      deck = [...CARDS_DATA];
       currentIndex = -1;
     }
 
@@ -839,9 +829,9 @@
       }, 420);
     }
 
-    // إعادة اللعبة من البداية مع خلط عشوائي جديد
+    // إعادة اللعبة من البداية بالترتيب الأصلي
     function resetGame() {
-      deck = shuffleArray(CARDS_DATA);
+      deck = [...CARDS_DATA];
       currentIndex = -1;
       isAnimating = false;
       saveState();
