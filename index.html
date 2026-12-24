@@ -4,104 +4,122 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>قول بس لا تقول - نسخة ون بيس</title>
-  <!-- Google Font: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
       font-family: 'Cairo', sans-serif;
-      background-color: #2b1a12;
+      background-color: #26140d;
+      touch-action: manipulation;
     }
 
-    /* خلفية الجلسة الأرضية الدافئة */
+    /* خلفية الجلسة الأرضية الدافئة مع إضاءة وسطية ناعمة */
     .table-surface {
       position: relative;
       width: 100vw;
       height: 100vh;
-      overflow: hidden;
+      height: 100dvh;
       background:
-        radial-gradient(circle at 50% 48%, rgba(255, 224, 178, 0.16) 0%, rgba(120, 62, 34, 0.08) 42%, rgba(20, 10, 6, 0.72) 100%),
+        radial-gradient(circle at 50% 48%, rgba(168, 106, 56, 0.32) 0%, rgba(74, 39, 22, 0.85) 55%, rgba(28, 14, 9, 0.98) 100%),
         repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 2px,
+          45deg,
+          rgba(120, 42, 30, 0.14) 0px,
+          rgba(120, 42, 30, 0.14) 2px,
           transparent 2px,
-          transparent 36px
+          transparent 18px
         ),
         repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.08) 0px,
-          rgba(0, 0, 0, 0.08) 1px,
-          transparent 1px,
-          transparent 28px
+          -45deg,
+          rgba(197, 155, 95, 0.08) 0px,
+          rgba(197, 155, 95, 0.08) 2px,
+          transparent 2px,
+          transparent 18px
         ),
-        linear-gradient(135deg, #4b2b1d 0%, #3a2016 50%, #2a160f 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+        #3b1f14;
+      overflow: hidden;
     }
 
-    /* نقش سجادة/جلسة خفيف في المنتصف */
+    /* زخرفة خفيفة توحي بالجلسة الأرضية */
     .rug-pattern {
       position: absolute;
-      inset: 5%;
-      border: 2px solid rgba(212, 168, 106, 0.12);
-      border-radius: 28px;
+      inset: 18px;
+      border: 2px solid rgba(197, 155, 95, 0.22);
+      border-radius: 24px;
       pointer-events: none;
     }
+
     .rug-pattern::before {
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1px dashed rgba(212, 168, 106, 0.1);
-      border-radius: 20px;
+      border: 1px dashed rgba(197, 155, 95, 0.18);
+      border-radius: 18px;
     }
 
-    /* دكة البطاقات على اليسار الفعلي */
+    /* دكة البطاقات على اليسار الفعلي (قابلة للنقل والنقر للرجوع) */
     .deck-anchor {
       direction: ltr;
       position: fixed;
       left: 36px;
       top: 50%;
       transform: translateY(-50%);
-      width: 120px;
-      height: 175px;
+      width: 112px;
+      height: 162px;
       z-index: 15;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .deck-anchor.pos-top-left {
+      top: 22px;
+      left: 22px;
+      transform: none;
+    }
+
+    .deck-anchor.pos-bottom-left {
+      top: auto;
+      bottom: 22px;
+      left: 22px;
+      transform: none;
     }
 
     .deck-card {
       position: absolute;
       inset: 0;
       border-radius: 14px;
-      background: linear-gradient(145deg, #3b2416 0%, #24150c 100%);
+      background:
+        radial-gradient(circle at center, #4a2c1d 0%, #2b1810 100%);
       border: 3px solid #c59b5f;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .deck-card::after {
-      content: "✦";
-      color: rgba(197, 155, 95, 0.6);
-      font-size: 28px;
+      content: "";
+      width: 66%;
+      height: 76%;
+      border: 1.5px solid rgba(197, 155, 95, 0.5);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at center, rgba(197, 155, 95, 0.18) 0%, transparent 65%);
     }
 
-    /* منطقة عرض الكرت الحالي في المنتصف */
+    /* منطقة عرض البطاقة الحالية في منتصف الشاشة */
     .stage {
       position: relative;
       width: 100%;
@@ -109,8 +127,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 10;
-      padding: 20px;
+      z-index: 20;
+      pointer-events: none;
     }
 
     /* تصميم البطاقة النظيف (بدون عناوين أو أرقام أو إكس) */
@@ -129,76 +147,97 @@
       align-items: center;
       padding: 18px 18px 26px;
       transform-origin: center center;
-      animation: drawFromLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      --start-x: -38vw;
+      --start-y: 0vh;
+      --card-scale: 1;
+      animation: drawFromDeck 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .game-card.exiting {
       animation: exitToRight 0.35s ease-in forwards;
     }
 
-    @keyframes drawFromLeft {
+    .game-card.returning {
+      animation: returnToDeck 0.3s ease-in forwards;
+    }
+
+    @keyframes drawFromDeck {
       0% {
         opacity: 0;
-        transform: translate(-38vw, 0) scale(0.45) rotate(-14deg);
+        transform: translate(var(--start-x), var(--start-y)) scale(0.4) rotate(-14deg);
       }
       100% {
         opacity: 1;
-        transform: translate(0, 0) scale(1) rotate(0deg);
+        transform: translate(0, 0) scale(var(--card-scale)) rotate(0deg);
       }
     }
 
     @keyframes exitToRight {
       0% {
         opacity: 1;
-        transform: translate(0, 0) scale(1) rotate(0deg);
+        transform: translate(0, 0) scale(var(--card-scale)) rotate(0deg);
       }
       100% {
         opacity: 0;
-        transform: translate(35vw, 0) scale(0.88) rotate(8deg);
+        transform: translate(35vw, 0) scale(calc(var(--card-scale) * 0.88)) rotate(8deg);
+      }
+    }
+
+    @keyframes returnToDeck {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(var(--card-scale)) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--start-x), var(--start-y)) scale(0.4) rotate(-12deg);
       }
     }
 
     /* الشريط العلوي الأحمر للكلمة الرئيسية */
     .card-header {
       width: 100%;
-      background: linear-gradient(135deg, #9b2222 0%, #7a1818 100%);
+      background-color: #8b1e1e;
       color: #ffffff;
-      border-radius: 12px;
-      padding: 14px 12px;
       text-align: center;
-      font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+      font-size: clamp(1.7rem, 5.2vw, 2.25rem);
       font-weight: 900;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      padding: 14px 12px;
+      border-radius: 12px;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+      line-height: 1.25;
+      word-break: break-word;
     }
 
     .divider {
-      width: 72%;
+      width: 78%;
       height: 2px;
-      background: rgba(61, 40, 23, 0.22);
+      background: linear-gradient(to right, transparent, #8c6d46, transparent);
       margin: 18px 0 14px;
-      border-radius: 2px;
     }
 
-    /* قائمة الكلمات الممنوعة (بدون إكس) */
+    /* قائمة الكلمات الممنوعة بدون أي إكس أو ترقيم */
     .forbidden-list {
-      width: 100%;
       list-style: none;
-      margin: 0;
-      padding: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 10px;
-      text-align: center;
     }
 
     .forbidden-item {
-      color: #3d2817;
-      font-size: clamp(1.15rem, 3.2vw, 1.38rem);
+      width: 92%;
+      text-align: center;
+      font-size: clamp(1.25rem, 3.8vw, 1.55rem);
       font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(61, 40, 23, 0.05);
+      color: #2c1d11;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(61, 40, 23, 0.14);
+    }
+
+    .forbidden-item:last-child {
+      border-bottom: none;
     }
 
     /* زر التنقل مثبت في اليمين الفعلي للشاشة */
@@ -214,19 +253,29 @@
       height: 68px;
       border-radius: 9999px;
       border: 2px solid rgba(245, 233, 211, 0.75);
-      background: rgba(139, 30, 30, 0.88);
+      background: rgba(139, 30, 30, 0.9);
       color: #f5e9d3;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: transform 0.15s ease, background 0.15s ease, opacity 0.25s ease;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.25s ease, top 0.25s ease, bottom 0.25s ease;
+    }
+
+    .tap-zone-right.pos-bottom-right {
+      top: auto;
+      bottom: 22px;
+      transform: none;
     }
 
     .tap-zone-right:active {
       transform: translateY(-50%) scale(0.92);
-      background: rgba(165, 38, 38, 0.95);
+      background: rgba(165, 38, 38, 0.98);
+    }
+
+    .tap-zone-right.pos-bottom-right:active {
+      transform: scale(0.92);
     }
 
     .tap-zone-right.hidden {
@@ -234,49 +283,134 @@
       pointer-events: none;
     }
 
-    /* زر إعادة اللعب عند انتهاء جميع الكروت */
-    .end-panel {
+    /* زر الإعدادات الخفيف للتخصيص على الجوال والآيباد */
+    .settings-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(245, 233, 211, 0.28);
+      background: rgba(42, 22, 15, 0.6);
+      color: rgba(245, 233, 211, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .settings-panel {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 50;
+      width: min(88vw, 280px);
+      background: rgba(38, 20, 13, 0.96);
+      border: 2px solid rgba(197, 155, 95, 0.55);
+      border-radius: 16px;
+      padding: 16px;
+      color: #f5e9d3;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       display: none;
       flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .settings-panel.open {
+      display: flex;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-group label {
+      font-weight: 700;
+      color: #e6cfa8;
+    }
+
+    .settings-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      flex: 1;
+      min-width: 70px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 155, 95, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5e9d3;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: #8b1e1e;
+      border-color: #f5e9d3;
+    }
+
+    /* شاشة إعادة اللعب عند انتهاء جميع الكروت */
+    .end-panel {
+      position: fixed;
+      inset: 0;
+      display: flex;
       align-items: center;
-      gap: 18px;
-      z-index: 25;
-      background: rgba(42, 22, 15, 0.86);
-      border: 2px solid rgba(197, 155, 95, 0.5);
-      padding: 28px 34px;
-      border-radius: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .end-panel.visible {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .reset-btn {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      padding: 12px 30px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #9b2222 0%, #7a1818 100%);
       color: #f5e9d3;
+      background-color: #8b1e1e;
+      border: 3px solid #f5e9d3;
+      border-radius: 9999px;
+      padding: 14px 36px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       transition: transform 0.15s ease;
     }
 
     .reset-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
-    /* تكييف الشاشات الصغيرة */
+    /* تكييف الشاشات الصغيرة (الجوال) */
     @media (max-width: 700px) {
       .deck-anchor {
         left: 12px;
-        width: 72px;
-        height: 108px;
-        opacity: 0.85;
+        width: 66px;
+        height: 98px;
+        opacity: 0.92;
+      }
+      .deck-anchor.pos-top-left {
+        top: 14px;
+        left: 14px;
+      }
+      .deck-anchor.pos-bottom-left {
+        bottom: 14px;
+        left: 14px;
       }
       .tap-zone-right {
         right: 12px;
@@ -284,7 +418,7 @@
         height: 56px;
       }
       .game-card {
-        width: min(72vw, 310px);
+        width: min(76vw, 310px);
         padding: 14px 14px 20px;
       }
     }
@@ -294,74 +428,215 @@
   <div class="table-surface">
     <div class="rug-pattern"></div>
 
-    <!-- دكة البطاقات على اليسار -->
-    <div id="deckAnchor" class="deck-anchor" aria-hidden="true"></div>
+    <!-- زر الإعدادات الخفيف -->
+    <button id="settingsToggle" class="settings-toggle" type="button" aria-label="الإعدادات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
 
-    <!-- منطقة عرض البطاقة الحالية -->
-    <div id="stage" class="stage">
-      <div id="endPanel" class="end-panel">
-        <button id="resetBtn" class="reset-btn" type="button">إعادة اللعب</button>
+    <!-- لوحة التخصيص -->
+    <div id="settingsPanel" class="settings-panel">
+      <div class="settings-group">
+        <label for="cardScaleRange">حجم البطاقة: <span id="cardScaleValue">100%</span></label>
+        <input id="cardScaleRange" type="range" min="0.7" max="1.25" step="0.05" value="1" />
+      </div>
+
+      <div class="settings-group">
+        <label>مكان دكة البطاقات (وتخرج البطاقة منها)</label>
+        <div class="settings-row">
+          <button class="chip-btn active" data-deck-pos="center-left" type="button">وسط اليسار</button>
+          <button class="chip-btn" data-deck-pos="top-left" type="button">أعلى اليسار</button>
+          <button class="chip-btn" data-deck-pos="bottom-left" type="button">أسفل اليسار</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label>مكان زر الانتقال</label>
+        <div class="settings-row">
+          <button class="chip-btn active" data-btn-pos="center-right" type="button">وسط اليمين</button>
+          <button class="chip-btn" data-btn-pos="bottom-right" type="button">أسفل اليمين</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <button id="shuffleNowBtn" class="chip-btn" type="button">خلط وإعادة الجولة</button>
+        </div>
       </div>
     </div>
 
-    <!-- زر الانتقال للكرت التالي مثبت على اليمين -->
-    <button id="tapZoneRight" class="tap-zone-right" type="button" aria-label="الكرت التالي">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- دكة البطاقات (انقر عليها للرجوع كرت واحد للخلف) -->
+    <div id="deckAnchor" class="deck-anchor" aria-label="دكة البطاقات - انقر للرجوع"></div>
+
+    <!-- منطقة عرض البطاقة الحالية -->
+    <main id="stage" class="stage"></main>
+
+    <!-- زر الانتقال في اليمين الفعلي للشاشة -->
+    <button id="tapZoneRight" class="tap-zone-right" type="button" aria-label="البطاقة التالية">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </button>
+
+    <!-- شاشة النهاية -->
+    <div id="endPanel" class="end-panel">
+      <button id="resetBtn" class="reset-btn" type="button">إعادة اللعب</button>
+    </div>
   </div>
 
   <script>
+    // بيانات البطاقات (يمكنك تعديلها أو إضافة كروت جديدة هنا)
     const CARDS_DATA = [
       {
         target: "أكاينو",
-        forbidden: ["لافا", "أدميرال", "أيس", "مارينفورد", "البحرية"]
+        forbidden: ["الحمم", "البحرية", "إيس", "أدميرال", "مارينفورد"]
       },
       {
         target: "لوفي",
-        forbidden: ["قبعة القش", "اللحم", "المطاط", "جير 5", "زورو"]
+        forbidden: ["المطاط", "قبعة القش", "ملك القراصنة", "نيكا", "اللحم"]
       },
       {
         target: "الإمبل داون",
-        forbidden: ["سجن", "ماجيلان", "إيفانكوف", "سم", "تحت البحر"]
+        forbidden: ["سجن", "ماجيلان", "إيفانكوف", "طوابق", "الهروب"]
       },
       {
         target: "زورو",
-        forbidden: ["سيوف", "ثلاثة", "أخضر", "يتوه", "كوين"]
+        forbidden: ["سيوف", "أخضر", "التيه", "ميهوك", "نائب"]
       },
       {
         target: "شانكس",
-        forbidden: ["أحمر", "يونكو", "هاكي", "يد", "قبعة"]
+        forbidden: ["أحمر", "يونكو", "الهاكي", "يد", "قبعة"]
       },
       {
         target: "البونيجليف",
-        forbidden: ["حجر", "روبن", "رافتيل", "القرن الفارغ", "أحمر"]
+        forbidden: ["حجر", "روبن", "القرن المفقود", "رافتيل", "لغة"]
       }
     ];
 
+    let deck = [];
     let currentIndex = -1;
     let isAnimating = false;
+
+    const STORAGE_KEY = "op_taboo_state_v1";
+    const PREFS_KEY = "op_taboo_prefs_v1";
+
+    let prefs = {
+      cardScale: 1,
+      deckPos: "center-left",
+      btnPos: "center-right"
+    };
 
     const deckAnchor = document.getElementById("deckAnchor");
     const stage = document.getElementById("stage");
     const tapZoneRight = document.getElementById("tapZoneRight");
     const endPanel = document.getElementById("endPanel");
     const resetBtn = document.getElementById("resetBtn");
+    const settingsToggle = document.getElementById("settingsToggle");
+    const settingsPanel = document.getElementById("settingsPanel");
+    const cardScaleRange = document.getElementById("cardScaleRange");
+    const cardScaleValue = document.getElementById("cardScaleValue");
+    const shuffleNowBtn = document.getElementById("shuffleNowBtn");
 
-    // رسم دكة البطاقات على اليسار بناءً على العدد المتبقي
+    // خلط عشوائي بطريقة Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, currentIndex }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.deck) && parsed.deck.length === CARDS_DATA.length) {
+            deck = parsed.deck;
+            currentIndex = typeof parsed.currentIndex === "number" ? parsed.currentIndex : -1;
+            return;
+          }
+        }
+      } catch (e) {}
+      deck = shuffleArray(CARDS_DATA);
+      currentIndex = -1;
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) {
+          prefs = { ...prefs, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      applyPrefs();
+    }
+
+    function getDeckOriginOffsets() {
+      if (prefs.deckPos === "top-left") return { x: "-34vw", y: "-36vh" };
+      if (prefs.deckPos === "bottom-left") return { x: "-34vw", y: "36vh" };
+      return { x: "-38vw", y: "0vh" };
+    }
+
+    function applyPrefs() {
+      if (deckAnchor) {
+        deckAnchor.classList.remove("pos-top-left", "pos-bottom-left");
+        if (prefs.deckPos === "top-left") deckAnchor.classList.add("pos-top-left");
+        if (prefs.deckPos === "bottom-left") deckAnchor.classList.add("pos-bottom-left");
+      }
+
+      if (tapZoneRight) {
+        tapZoneRight.classList.remove("pos-bottom-right");
+        if (prefs.btnPos === "bottom-right") tapZoneRight.classList.add("pos-bottom-right");
+      }
+
+      const currentCard = stage ? stage.querySelector(".game-card") : null;
+      if (currentCard) {
+        currentCard.style.setProperty("--card-scale", prefs.cardScale);
+        const offset = getDeckOriginOffsets();
+        currentCard.style.setProperty("--start-x", offset.x);
+        currentCard.style.setProperty("--start-y", offset.y);
+      }
+
+      if (cardScaleRange) cardScaleRange.value = prefs.cardScale;
+      if (cardScaleValue) cardScaleValue.textContent = `${Math.round(prefs.cardScale * 100)}%`;
+
+      document.querySelectorAll("[data-deck-pos]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.deckPos === prefs.deckPos);
+      });
+      document.querySelectorAll("[data-btn-pos]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.btnPos === prefs.btnPos);
+      });
+    }
+
+    // رسم دكة البطاقات المتبقية
     function renderDeck() {
       if (!deckAnchor) return;
       deckAnchor.innerHTML = "";
-      const remaining = CARDS_DATA.length - (currentIndex + 1);
+      const remaining = deck.length - (currentIndex + 1);
       const visibleLayers = Math.min(Math.max(remaining, 0), 6);
 
       for (let i = 0; i < visibleLayers; i++) {
-        const card = document.createElement("div");
-        card.className = "deck-card";
-        const offset = i * 3;
-        card.style.transform = `translate(${-offset}px, ${-offset}px)`;
-        deckAnchor.appendChild(card);
+        const cardBack = document.createElement("div");
+        cardBack.className = "deck-card";
+        const offset = (visibleLayers - 1 - i) * 3;
+        cardBack.style.transform = `translate(${-offset}px, ${-offset}px)`;
+        deckAnchor.appendChild(cardBack);
       }
     }
 
@@ -369,6 +644,10 @@
     function createCardElement(data) {
       const card = document.createElement("div");
       card.className = "game-card";
+      const offset = getDeckOriginOffsets();
+      card.style.setProperty("--start-x", offset.x);
+      card.style.setProperty("--start-y", offset.y);
+      card.style.setProperty("--card-scale", prefs.cardScale);
 
       const header = document.createElement("div");
       header.className = "card-header";
@@ -397,31 +676,31 @@
     function goToNextCard() {
       if (isAnimating) return;
 
-      const existingCard = stage.querySelector(".game-card");
+      const existingCard = stage ? stage.querySelector(".game-card") : null;
 
-      // إذا انتهت الكروت
-      if (currentIndex + 1 >= CARDS_DATA.length) {
+      if (currentIndex + 1 >= deck.length) {
         if (existingCard) {
           isAnimating = true;
           existingCard.classList.add("exiting");
           setTimeout(() => {
             existingCard.remove();
-            endPanel.classList.add("visible");
-            tapZoneRight.classList.add("hidden");
+            if (endPanel) endPanel.classList.add("visible");
+            if (tapZoneRight) tapZoneRight.classList.add("hidden");
             isAnimating = false;
           }, 340);
         } else {
-          endPanel.classList.add("visible");
-          tapZoneRight.classList.add("hidden");
+          if (endPanel) endPanel.classList.add("visible");
+          if (tapZoneRight) tapZoneRight.classList.add("hidden");
         }
         return;
       }
 
       isAnimating = true;
       currentIndex++;
+      saveState();
       renderDeck();
 
-      const nextCardData = CARDS_DATA[currentIndex];
+      const nextCardData = deck[currentIndex];
       const nextCardEl = createCardElement(nextCardData);
 
       if (existingCard) {
@@ -431,39 +710,124 @@
         }, 340);
       }
 
-      stage.appendChild(nextCardEl);
+      if (stage) stage.appendChild(nextCardEl);
 
       setTimeout(() => {
         isAnimating = false;
       }, 420);
     }
 
-    // إعادة اللعبة من البداية
+    // ميزة الرجوع للكرت السابق عند النقر على دكة البطاقات (مخفية عن الجمهور)
+    function goToPreviousCard() {
+      if (isAnimating || currentIndex <= 0) return;
+
+      isAnimating = true;
+      const existingCard = stage ? stage.querySelector(".game-card") : null;
+      currentIndex--;
+      saveState();
+      renderDeck();
+
+      if (endPanel) endPanel.classList.remove("visible");
+      if (tapZoneRight) tapZoneRight.classList.remove("hidden");
+
+      if (existingCard) {
+        existingCard.classList.add("returning");
+        setTimeout(() => {
+          existingCard.remove();
+        }, 280);
+      }
+
+      const prevCardEl = createCardElement(deck[currentIndex]);
+      if (stage) stage.appendChild(prevCardEl);
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 420);
+    }
+
+    // إعادة اللعبة من البداية مع خلط عشوائي جديد
     function resetGame() {
+      deck = shuffleArray(CARDS_DATA);
       currentIndex = -1;
       isAnimating = false;
-      const existingCard = stage.querySelector(".game-card");
+      saveState();
+      const existingCard = stage ? stage.querySelector(".game-card") : null;
       if (existingCard) existingCard.remove();
-      endPanel.classList.remove("visible");
-      tapZoneRight.classList.remove("hidden");
+      if (endPanel) endPanel.classList.remove("visible");
+      if (tapZoneRight) tapZoneRight.classList.remove("hidden");
       renderDeck();
     }
 
     // ربط الأحداث
-    tapZoneRight.addEventListener("click", goToNextCard);
-    resetBtn.addEventListener("click", resetGame);
+    if (tapZoneRight) tapZoneRight.addEventListener("click", goToNextCard);
+    if (deckAnchor) deckAnchor.addEventListener("click", goToPreviousCard);
+    if (resetBtn) resetBtn.addEventListener("click", resetGame);
 
-    // دعم السهم الأيمن أو المسافة للتجربة على الكمبيوتر
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === " ") {
-        if (!tapZoneRight.classList.contains("hidden")) {
-          goToNextCard();
-        }
+    if (settingsToggle && settingsPanel) {
+      settingsToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsPanel.classList.toggle("open");
+      });
+    }
+
+    if (cardScaleRange) {
+      cardScaleRange.addEventListener("input", (e) => {
+        prefs.cardScale = parseFloat(e.target.value);
+        applyPrefs();
+        savePrefs();
+      });
+    }
+
+    document.querySelectorAll("[data-deck-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.deckPos = btn.dataset.deckPos;
+        applyPrefs();
+        savePrefs();
+      });
+    });
+
+    document.querySelectorAll("[data-btn-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.btnPos = btn.dataset.btnPos;
+        applyPrefs();
+        savePrefs();
+      });
+    });
+
+    if (shuffleNowBtn) {
+      shuffleNowBtn.addEventListener("click", () => {
+        resetGame();
+        if (settingsPanel) settingsPanel.classList.remove("open");
+      });
+    }
+
+    // إغلاق لوحة الإعدادات عند الضغط خارجها
+    document.addEventListener("click", (e) => {
+      if (settingsPanel && settingsToggle && !settingsPanel.contains(e.target) && !settingsToggle.contains(e.target)) {
+        settingsPanel.classList.remove("open");
       }
     });
 
-    // تهيئة دكة البطاقات عند التحميل
+    // دعم السهم الأيمن أو المسافة للتجربة على الكمبيوتر، والسهم الأيسر للرجوع
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (tapZoneRight && !tapZoneRight.classList.contains("hidden")) {
+          goToNextCard();
+        }
+      } else if (e.key === "ArrowLeft") {
+        goToPreviousCard();
+      }
+    });
+
+    // تهيئة الإعدادات والحالة عند التحميل
+    loadPrefs();
+    loadState();
     renderDeck();
+
+    // استعادة الكرت الحالي لو أعيد تحميل الصفحة
+    if (stage && currentIndex >= 0 && currentIndex < deck.length) {
+      stage.appendChild(createCardElement(deck[currentIndex]));
+    }
   </script>
 </body>
 </html>
