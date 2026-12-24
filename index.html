@@ -56,9 +56,14 @@
       border-left: 2px dashed rgba(197, 155, 95, 0.35);
     }
 
-    .court-half.active {
-      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.02) 70%);
-      box-shadow: inset 0 0 60px rgba(245, 158, 11, 0.12);
+    .court-half.team-1.active {
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.02) 70%);
+      box-shadow: inset 0 0 60px rgba(37, 99, 235, 0.14);
+    }
+
+    .court-half.team-2.active {
+      background: radial-gradient(circle at center, rgba(220, 38, 38, 0.16) 0%, rgba(220, 38, 38, 0.02) 70%);
+      box-shadow: inset 0 0 60px rgba(220, 38, 38, 0.14);
     }
 
     /* زر الإعدادات */
@@ -520,22 +525,38 @@
 
     .team-score-card {
       min-width: 96px;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 18px;
       border: 3px solid var(--gold);
-      background: linear-gradient(160deg, #4b2819 0%, #26130b 100%);
       color: var(--cream);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .team-score-card.active {
-      border-color: #fde047;
-      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.45), 0 12px 26px rgba(245, 158, 11, 0.35);
+    #team1Card {
+      background: linear-gradient(160deg, #2563eb 0%, #1e3a8a 100%);
+      border-color: #60a5fa;
+    }
+
+    #team2Card {
+      background: linear-gradient(160deg, #dc2626 0%, #7f1d1d 100%);
+      border-color: #f87171;
+    }
+
+    #team1Card.active {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5), 0 12px 26px rgba(37, 99, 235, 0.45);
+      transform: translateY(-4px);
+    }
+
+    #team2Card.active {
+      border-color: #fca5a5;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.5), 0 12px 26px rgba(220, 38, 38, 0.45);
       transform: translateY(-4px);
     }
 
@@ -544,13 +565,11 @@
     }
 
     .team-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--gold-light);
+      display: none;
     }
 
     .team-score-num {
-      font-size: 1.9rem;
+      font-size: 2.1rem;
       font-weight: 900;
       line-height: 1.05;
       color: #fff;
@@ -691,56 +710,57 @@
   </div>
 
   <!-- عدادا الأسئلة -->
-  <div id="progressPillRight" class="progress-pill right-pill">فريق 1: 1 / 35</div>
-  <div id="progressPillLeft" class="progress-pill left-pill">فريق 2: 1 / 35</div>
+  <div id="progressPillRight" class="progress-pill right-pill">1 / 70</div>
+  <div id="progressPillLeft" class="progress-pill left-pill">1 / 70</div>
 
   <!-- المؤقت الثابت 40 ثانية -->
   <div id="timerWidget" class="timer-widget pos-top-center">
-    <button id="timerPlayBtn" class="timer-btn" type="button" title="بدء / إيقاف مؤقت">▶</button>
+    <button id="timerPlayBtn" class="timer-btn" type="button" aria-label="تشغيل/إيقاف مؤقت">▶</button>
     <div id="timerDisplay" class="timer-display">00:40</div>
-    <button id="timerResetBtn" class="timer-btn" type="button" title="إعادة ضبط">↺</button>
+    <button id="timerResetBtn" class="timer-btn" type="button" aria-label="إعادة ضبط">↺</button>
   </div>
 
-  <!-- بطاقتا مضاعفة الجولة لكل فريق -->
+  <!-- بطاقتا مضاعفة الجولة للفريق الأزرق (يمين) -->
   <div class="double-round-group team-1-group">
     <button id="doubleRound1Btn1" class="double-round-tab" type="button">
-      <span>مضاعفة الجولة</span>
       <span>×2</span>
+      <span>مضاعفة</span>
     </button>
     <button id="doubleRound1Btn2" class="double-round-tab" type="button">
-      <span>مضاعفة الجولة</span>
       <span>×2</span>
+      <span>مضاعفة</span>
     </button>
   </div>
+
+  <!-- بطاقتا مضاعفة الجولة للفريق الأحمر (يسار) -->
   <div class="double-round-group team-2-group">
     <button id="doubleRound2Btn1" class="double-round-tab" type="button">
-      <span>مضاعفة الجولة</span>
       <span>×2</span>
+      <span>مضاعفة</span>
     </button>
     <button id="doubleRound2Btn2" class="double-round-tab" type="button">
-      <span>مضاعفة الجولة</span>
       <span>×2</span>
+      <span>مضاعفة</span>
     </button>
-  </div>
-
-  <!-- دكة البطاقات في منتصف الشاشة -->
-  <div id="deckAnchor" class="deck-anchor" title="انقر للرجوع للبطاقة السابقة"></div>
-
-  <!-- زر إخفاء/إظهار البطاقة أسفل الدكة -->
-  <div class="deck-hide-wrap">
-    <button id="toggleCardBtn" class="deck-ctrl-btn" type="button">إخفاء البطاقة</button>
   </div>
 
   <!-- منطقة عرض البطاقة الحالية -->
   <div id="stage" class="stage"></div>
 
-  <!-- زر السكب في الأسفل تماماً -->
+  <!-- دكة البطاقات في منتصف الشاشة -->
+  <div id="deckAnchor" class="deck-anchor" title="البطاقة السابقة"></div>
+
+  <!-- زر إخفاء/إظهار البطاقة أسفل الدكة مباشرة -->
+  <div class="deck-hide-wrap">
+    <button id="toggleCardBtn" class="deck-ctrl-btn" type="button">إخفاء البطاقة</button>
+  </div>
+
+  <!-- زر السكب في الأسفل تماماً على مستوى بطاقات النقاط -->
   <button id="skipCardBtn" class="skip-bottom-btn" type="button">سكب</button>
 
-  <!-- بطاقة نقاط فريق 1 (الزاوية اليمنى السفلية) -->
+  <!-- بطاقة نقاط الأزرق (الزاوية اليمنى السفلية) -->
   <div class="score-widget team-1">
-    <div id="team1Card" class="team-score-card active">
-      <span class="team-label">فريق 1</span>
+    <div id="team1Card" class="team-score-card active" title="إضافة نقطة للأزرق">
       <span id="team1Score" class="team-score-num">0</span>
     </div>
     <div class="score-adj-col">
@@ -749,95 +769,168 @@
     </div>
   </div>
 
-  <!-- بطاقة نقاط فريق 2 (الزاوية اليسرى السفلية) -->
+  <!-- بطاقة نقاط الأحمر (الزاوية اليسرى السفلية) -->
   <div class="score-widget team-2">
     <div class="score-adj-col">
       <button id="team2Plus" class="adj-btn" type="button">+</button>
       <button id="team2Minus" class="adj-btn" type="button">−</button>
     </div>
-    <div id="team2Card" class="team-score-card">
-      <span class="team-label">فريق 2</span>
+    <div id="team2Card" class="team-score-card" title="إضافة نقطة للأحمر">
       <span id="team2Score" class="team-score-num">0</span>
     </div>
   </div>
 
   <script>
-    const STATE_KEY = "onepiece_taboo_state_v5";
-    const PREFS_KEY = "onepiece_taboo_prefs_v5";
+    const STATE_KEY = "onepiece_taboo_state_v6";
+    const PREFS_KEY = "onepiece_taboo_prefs_v6";
     const FIXED_TIMER_SECONDS = 40;
 
-    // جميع البطاقات (70 بطاقة)
-    const ORIGINAL_CARDS = [
-      { word: "مونكي دي لوفي", forbidden: ["قبعة القش", "مطاط", "غومو غومو", "ملك القراصنة", "شانكس"] },
-      { word: "رورونوا زورو", forbidden: ["ثلاث سيوف", "أخضر", "نائب القائد", "يضيع", "كويينا"] },
-      { word: "نامي", forbidden: ["ملاحة", "فلوس", "برتقال", "كليما تاكت", "آرلونغ"] },
-      { word: "أوسوب", forbidden: ["قناص", "كذاب", "أنف طويل", "سوغي كينغ", "كايا"] },
-      { word: "سانجي", forbidden: ["طباخ", "ساق سوداء", "نساء", "سجائر", "زيف"] },
-      { word: "البونيغليف", forbidden: ["حجر", "أحمر", "تاريخ", "لغة", "روبين"] },
-      { word: "توني توني تشوبر", forbidden: ["طبيب", "رنة", "غزل البنات", "رامبل بول", "أنف أزرق"] },
-      { word: "نيكو روبين", forbidden: ["آثار", "بونيغليف", "أوهاارا", "أيادي", "ملاك"] },
-      { word: "فرانكي", forbidden: ["سوبر", "كولا", "سايبورغ", "نجار", "ساني"] },
-      { word: "اللوغ بوس", forbidden: ["بوصلة", "غراند لاين", "جزيرة", "مغناطيس", "اتجاه"] },
-      { word: "بروك", forbidden: ["هيكل عظمي", "يوهوهو", "كمان", "لابون", "أفرو"] },
-      { word: "جينبي", forbidden: ["برمائي", "قرش الحوت", "كاراتيه", "تشيتشيبوكاي", "ربان"] },
-      { word: "شانكس", forbidden: ["شعر أحمر", "يونكو", "يد واحدة", "قبعة", "لوفي"] },
-      { word: "بورتغاس دي إيس", forbidden: ["نار", "أخو لوفي", "اللحية البيضاء", "مارينفورد", "وشم"] },
-      { word: "سابو", forbidden: ["ثوري", "أخ", "أنبوب", "ميرا ميرا", "دراغون"] },
-      { word: "ترافالغار لاو", forbidden: ["جراح", "روم", "قلب", "شامبلز", "كورازون"] },
-      { word: "مملكة ألاباستا", forbidden: ["صحراء", "فيفي", "كروكودايل", "مطر", "بلوتون"] },
-      { word: "سيلفرز رايلي", forbidden: ["ملك الظلام", "روجر", "هاكي", "سباحة", "شابوندي"] },
-      { word: "غولد دي روجر", forbidden: ["ملك القراصنة", "ون بيس", "إعدام", "رافتيل", "لوغ تاون"] },
-      { word: "فيفر كارد", forbidden: ["ورقة", "حياة", "إيس", "احتراق", "اتجاه"] },
-      { word: "ميهوك", forbidden: ["عين الصقر", "أقوى سياف", "يورو", "سيف أسود", "زورو"] },
-      { word: "اللحية البيضاء", forbidden: ["زلزال", "غورارارا", "أب", "عائلة", "مارينفورد"] },
-      { word: "اللحية السوداء", forbidden: ["ظلام", "تيتش", "فاكهتان", "زيههاها", "فطيرة"] },
-      { word: "كايدو", forbidden: ["تنين", "وانو", "أقوى مخلوق", "مضرب", "سكران"] },
-      { word: "بيغ مام", forbidden: ["أكل", "كعك", "أرواح", "شارلوت", "حفلة شاي"] },
-      { word: "أكاينو", forbidden: ["حمم", "أدميرال أسطول", "عدالة مطلقة", "إيس", "ساكازوكي"] },
-      { word: "أوكيجي", forbidden: ["جليد", "دراجة", "كسلان", "كوزان", "روبين"] },
-      { word: "بارتولوميو كوما", forbidden: ["ثوري", "وسادة", "إنجيل", "باسفيستا", "ثريللر بارك"] },
-      { word: "كيزارو", forbidden: ["ضوء", "بطيء الكلام", "بورسالينو", "نظارة", "شابوندي"] },
-      { word: "مونكي دي غارب", forbidden: ["جد لوفي", "قبضة", "بطل البحرية", "دونوت", "كوزان"] },
-      { word: "مونكي دي دراغون", forbidden: ["أبو لوفي", "الجيش الثوري", "أخطر رجل", "وشم", "رياح"] },
-      { word: "سير كروكودايل", forbidden: ["رمل", "خطاف", "سيجار", "ألاباستا", "باروك ووركس"] },
-      { word: "إينيل", forbidden: ["برق", "سكايبيا", "إله", "أذان طويلة", "قمر"] },
-      { word: "دونكيهوتي دوفلامينغو", forbidden: ["خيوط", "دريسروزا", "فلامنغو", "نظارات", "جوكر"] },
-      { word: "روب لوتشي", forbidden: ["فهد", "حمامة", "CP9", "إينيس لوبي", "روكوشيكي"] },
-      { word: "بوا هانكوك", forbidden: ["حجر", "إمبراطورة", "حب", "أمازون ليلي", "أفعى"] },
-      { word: "إمبوريو إيفانكوف", forbidden: ["هرمونات", "كاماباكا", "هيها", "إمبل داون", "ثوري"] },
-      { word: "ماجيلان", forbidden: ["سم", "إمبل داون", "مغص", "مدير", "هيدرا"] },
-      { word: "ماركو", forbidden: ["عنقاء", "لهب أزرق", "طبيب", "اللحية البيضاء", "شفاء"] },
-      { word: "كاتاكوري", forbidden: ["موتشي", "مراقبة", "مستقبل", "وشاح", "دونات"] },
-      { word: "كوزوكي أودين", forbidden: ["وانو", "غليان", "إنما", "تسعة أغماد", "روجر"] },
-      { word: "أراماكي (ريوكوغيو)", forbidden: ["غابة", "نبات", "أدميرال", "أكاينو", "وانو"] },
-      { word: "إيشو (فوجيتورا)", forbidden: ["أعمى", "جاذبية", "نيزك", "نرد", "دريسروزا"] },
-      { word: "سموكر", forbidden: ["دخان", "سيجارين", "تاشيغي", "سيف بحري", "لوغ تاون"] },
-      { word: "كوبي", forbidden: ["شعر وردي", "غارب", "بحرية", "حلم", "ألفيدا"] },
-      { word: "جزيرة اليوجين", forbidden: ["تحت الماء", "برمائيين", "شيراهوشي", "هودي", "شابوندي"] },
-      { word: "أورونغ", forbidden: ["منشار", "قرش", "نامي", "فلوس", "شرق أزرق"] },
-      { word: "باغي", forbidden: ["مهرج", "أنف أحمر", "تقطيع", "يونكو", "كروس غيلد"] },
-      { word: "ياماتو", forbidden: ["ابنة كايدو", "أودين", "قرون", "وانو", "مضرب"] },
-      { word: "كوين", forbidden: ["ديناصور", "رقص", "وباء", "أونغاشيما", "زومبي"] },
-      { word: "جوي بوي", forbidden: ["القرن الفارغ", "نيكا", "بونيغليف", "نوح", "ضحك"] },
-      { word: "كينغ (ألبير)", forbidden: ["لوناري", "نار", "أجنحة سوداء", "قناع", "كايدو"] },
-      { word: "مومونوسكي", forbidden: ["تنين وردي", "شوغون", "وانو", "أودين", "طفل"] },
-      { word: "فيفي", forbidden: ["أميرة", "ألاباستا", "كارو", "شعر أزرق", "وداع"] },
-      { word: "كارو", forbidden: ["بطة", "فيفي", "سريع", "ألاباستا", "خوذة"] },
-      { word: "سفينة غوينغ ميري", forbidden: ["خروف", "إينيس لوبي", "حرق", "أوسوب", "وداع"] },
-      { word: "سفينة ثاوزند ساني", forbidden: ["أسد", "فرانكي", "كولا", "شجر آدم", "ثانية"] },
-      { word: "أينيس لوبي", forbidden: ["بوابة العدالة", "روبين", "حريق", "قضائية", "CP9"] },
-      { word: "مارينفورد", forbidden: ["حرب", "إيس", "اللحية البيضاء", "أكاينو", "ساحة"] },
-      { word: "دريسروزا", forbidden: ["لعب", "دوفلامينغو", "قفص الطيور", "ريبيكا", "سيروس"] },
-      { word: "وانو", forbidden: ["ساموراي", "كايدو", "منغلقة", "ساكورا", "أودين"] },
-      { word: "شابوندي", forbidden: ["فقاعات", "كوما", "رايلي", "تنريوبيتو", "طلاء"] },
-      { word: "الهاكي الملكي", forbidden: ["إغماء", "نادر", "إرادة", "طلاء", "أسود"] },
-      { word: "سفينة نوح", forbidden: ["عملاقة", "جزيرة اليوجين", "ملوك البحر", "فاندر ديكين", "تدمير"] },
-      { word: "فيغابانك", forbidden: ["عبقري", "إيغهيد", "دماغ", "أطلس", "ساتيلايت"] },
-      { word: "إيمو ساما", forbidden: ["العرش الفارغ", "حكومة العالم", "فراشات", "لولوسيا", "ظل"] },
-      { word: "الجيروسي", forbidden: ["خمسة شيوخ", "ماريغوا", "ساتورن", "سلطة", "شياطين"] },
-      { word: "ألفا", forbidden: ["سيوف", "تجارب", "بوني", "حكومة", "مرض"] },
-      { word: "الزوارق البحرية (الكالوم بيلت)", forbidden: ["هدوء", "ملوك البحر", "حجر بحر", "أمازون ليلي", "إمبل داون"] },
-      { word: "روكس دي زيبيك", forbidden: ["غود فالي", "روجر", "غارب", "كايدو", "طاقم"] }
+    // 140 سؤالاً جديداً من ملف الـ PDF بعد تصحيح جميع الأخطاء الإملائية والمعكوسة وإزالة التكرار
+    // موزعة بشكل متوازن: 70 سؤالاً للأزرق و70 سؤالاً للأحمر
+    const TEAM1_CARDS = [
+      { word: "مونكي دي لوفي", forbidden: ["مطاط", "قبعة", "قش", "لحم", "قراصنة"] },
+      { word: "فينسموك سانجي", forbidden: ["طباخ", "ساق", "نار", "بنات", "سيجارة"] },
+      { word: "أوسوب", forbidden: ["أنف", "كذب", "قناص", "مقلاع", "سوغيكينغ"] },
+      { word: "نيكو روبين", forbidden: ["آثار", "أيادي", "قراءة", "بونيغليف", "أوهاارا"] },
+      { word: "بروك", forbidden: ["هيكل عظمي", "كمان", "أفرو", "روح", "يوهوهو"] },
+      { word: "شانكس", forbidden: ["أحمر", "شعر", "ذراع", "قبعة", "يونكو"] },
+      { word: "إدوارد نيوغيت", forbidden: ["لحية بيضاء", "عائلة", "أب", "زلزال", "مارينفورد"] },
+      { word: "كايدو", forbidden: ["تنين", "هراوة", "وانو", "وحوش", "مخلوق"] },
+      { word: "غول دي روجر", forbidden: ["ملك", "قراصنة", "كنز", "إعدام", "لاف تيل"] },
+      { word: "غومو غومو نو مي", forbidden: ["مطاط", "لوفي", "تمدد", "شانكس", "فاكهة"] },
+      { word: "غير سكند (Gear 2)", forbidden: ["بخار", "دم", "سرعة", "لوفي", "بلونو"] },
+      { word: "أوبي أوبي نو مي", forbidden: ["روم", "لاو", "عملية", "قلب", "خلود"] },
+      { word: "ريد فورس", forbidden: ["شانكس", "تنين", "أحمر", "يونكو", "شعر"] },
+      { word: "دون كريغ", forbidden: ["درع", "باراتيي", "سم", "ذهب", "جين"] },
+      { word: "ألفيدا", forbidden: ["هراوة", "فاكهة", "كوبي", "زلقة", "نحيفة"] },
+      { word: "هيلميبو", forbidden: ["مورغان", "كوبي", "كوكري", "بحرية", "ابن"] },
+      { word: "نيفيرتاري فيفي", forbidden: ["أميرة", "ألاباستا", "كارو", "أزرق", "علامة"] },
+      { word: "رود بونيغليف", forbidden: ["أحمر", "أربعة", "لاف تيل", "حجر", "خريطة"] },
+      { word: "ديابل جامب", forbidden: ["سانجي", "نار", "ساق", "دوران", "جابرا"] },
+      { word: "دكتور كوريها", forbidden: ["عجوز", "تشوبر", "دروم", "دكتور", "شباب"] },
+      { word: "غالدينو (مستر 3)", forbidden: ["شمع", "نظارات", "مفتاح", "إمبل داون", "باروك"] },
+      { word: "مونت بلانك نولاند", forbidden: ["كاذب", "شاندورا", "كالغارا", "ذهب", "شجرة"] },
+      { word: "غورو غورو نو مي", forbidden: ["برق", "إينيل", "كهرباء", "مطاط", "لوغيا"] },
+      { word: "ويسكي بيك", forbidden: ["صبار", "صائدون", "زورو", "باروك", "فيفي"] },
+      { word: "غان فول", forbidden: ["فارس", "سماء", "طائر", "درع", "حاكم"] },
+      { word: "كاكو", forbidden: ["زرافة", "أنف", "مربع", "CP9", "سياف"] },
+      { word: "روكوشيكي (الفنون الستة)", forbidden: ["سور", "غيبو", "CP9", "لوتشي", "تيكاي"] },
+      { word: "بلونو", forbidden: ["أبواب", "CP9", "حانة", "غير", "لوفي"] },
+      { word: "آيسبرغ", forbidden: ["عمدة", "فأر", "واتر سفن", "فرانكي", "توم"] },
+      { word: "روكيت مان", forbidden: ["قطار", "إنيس لوبي", "كوكورو", "فاشل", "بحر"] },
+      { word: "باستر كول", forbidden: ["قصف", "سفن", "أوهارا", "عشرة", "دن دن موشي"] },
+      { word: "غيكو موريا", forbidden: ["ظل", "مقص", "زومبي", "ثريلر بارك", "كسل"] },
+      { word: "أوز", forbidden: ["عملاق", "ظل", "لوفي", "قارة", "ثريلر بارك"] },
+      { word: "لابون", forbidden: ["حوت", "بروك", "ريفيرس ماونتن", "كروكوس", "رأس"] },
+      { word: "إتيرنال بوس", forbidden: ["بوصلة", "جزيرة", "واحدة", "ثابتة", "ملاحة"] },
+      { word: "باوندمان (Gear 4)", forbidden: ["لوفي", "هاكي", "انتفاخ", "دوفلامينغو", "قفز"] },
+      { word: "جيرما 66", forbidden: ["سانجي", "بدلات", "استنساخ", "جادج", "مملكة"] },
+      { word: "سينغوكو", forbidden: ["بوذا", "ذهب", "ماعز", "أدميرال", "غارب"] },
+      { word: "شاكوياكو (شاكي)", forbidden: ["حانة", "رايلي", "شابوندي", "أمازون", "كوجا"] },
+      { word: "إمبوريو إيفانكوف", forbidden: ["هرمونات", "غمزة", "رأس", "إمبل داون", "ثوري"] },
+      { word: "إيتو إيتو نو مي", forbidden: ["خيوط", "دوفلامينغو", "قفص", "دريسروزا", "طيران"] },
+      { word: "هانيابال", forbidden: ["نائب", "ماجيلان", "سجن", "طموح", "رمح"] },
+      { word: "جوزو الماسي", forbidden: ["ألماس", "لحية", "ذراع", "أوكيجي", "جليد"] },
+      { word: "ريد سوت (بدلة الغارة)", forbidden: ["سانجي", "اختفاء", "جيرما", "رقم 3", "درع"] },
+      { word: "كورايغانا", forbidden: ["ميهوك", "قردة", "زورو", "بيرونا", "تدريب"] },
+      { word: "شيراهوشي", forbidden: ["أميرة", "حورية", "بوسيدون", "عملاقة", "بكاء"] },
+      { word: "كوب دي برست", forbidden: ["ساني", "كولا", "طيران", "فرانكي", "سفينة"] },
+      { word: "فاندر ديكين", forbidden: ["لمس", "قفاز", "نوح", "شيراهوشي", "هدف"] },
+      { word: "فيرغو", forbidden: ["بامبو", "هاكي", "لاو", "وجه", "جاسوس"] },
+      { word: "كوراسون (روسينانتي)", forbidden: ["صمت", "لاو", "دوفلامينغو", "أبوي", "حب"] },
+      { word: "كافينديش", forbidden: ["هاكوبا", "نوم", "حصان", "وردة", "جمال"] },
+      { word: "نيكيو نيكيو نو مي", forbidden: ["كوما", "كف", "صد", "سفر", "ألم"] },
+      { word: "آشورا", forbidden: ["زورو", "تسعة", "سيوف", "ثلاثة", "رؤوس"] },
+      { word: "سينيور بينك", forbidden: ["رضيع", "سباحة", "فرانكي", "رجل", "قبعة"] },
+      { word: "كوالا", forbidden: ["ثورية", "سابو", "كاراتيه", "قبعة", "فيشر تايغر"] },
+      { word: "فيكتوريا بانك", forbidden: ["كيد", "جمجمة", "مغناطيس", "سقوط", "شانكس"] },
+      { word: "هاجرودين", forbidden: ["عملاق", "إلباف", "دريسروزا", "لوفي", "أسطول"] },
+      { word: "نيكوماموشي", forbidden: ["قط", "ليل", "زوو", "إينواراشي", "كهرباء"] },
+      { word: "بيدرو", forbidden: ["جاغوار", "كاروت", "قنابل", "تضحية", "عين"] },
+      { word: "رايزو", forbidden: ["نينجا", "لفافة", "زوو", "ضباب", "وانو"] },
+      { word: "كانجورو", forbidden: ["رسم", "فرشاة", "خائن", "أوروتشي", "حبر"] },
+      { word: "كوين الطاعون", forbidden: ["ديناصور", "رقص", "أوشيروكو", "سانجي", "فيروس"] },
+      { word: "الريد لاين", forbidden: ["خط", "أحمر", "قارة", "تقسيم", "بحار"] },
+      { word: "تشارلوت سموذي", forbidden: ["عصر", "عملاقة", "سيف", "بيغ مام", "هول كيك"] },
+      { word: "تشارلوت بروليه", forbidden: ["مرايا", "كاتاكوري", "عالم", "غابة", "أنف"] },
+      { word: "كابوني بيجي", forbidden: ["قلعة", "سيجار", "طفل", "اغتيال", "بيغ مام"] },
+      { word: "فينسموك جادج", forbidden: ["أب", "جيرما 66", "سانجي", "درع", "خوذة"] },
+      { word: "زيوس", forbidden: ["غيمة", "برق", "نامي", "بيغ مام", "كلايما"] },
+      { word: "ياماتو", forbidden: ["أودين", "كايدو", "قرون", "هراوة", "أونيغاشيما"] },
+      { word: "كوزوكي هيوري", forbidden: ["كوموراساكي", "إنما", "أودين", "زورو", "أخت"] }
+    ];
+
+    const TEAM2_CARDS = [
+      { word: "رورونوا زورو", forbidden: ["سيوف", "ثلاثة", "أخضر", "ضائع", "سانجي"] },
+      { word: "نامي", forbidden: ["مال", "خريطة", "ملاحة", "برتقال", "عصا"] },
+      { word: "توني توني تشوبر", forbidden: ["طبيب", "غزال", "راكون", "قرون", "حلوى"] },
+      { word: "فرانكي", forbidden: ["سوبر", "كولا", "سايبورغ", "سفينة", "نجار"] },
+      { word: "كلايما تاكت", forbidden: ["نامي", "طقس", "برق", "غيوم", "عصا"] },
+      { word: "مارشال دي تيتش", forbidden: ["ظلام", "زلزال", "لحية", "سوداء", "فاكهتين"] },
+      { word: "تشارلوت لينلين", forbidden: ["بيغ مام", "حلوى", "أرواح", "أولاد", "زيوس"] },
+      { word: "أورو جاكسون", forbidden: ["روجر", "بيضة", "توم", "رافتيل", "خشب"] },
+      { word: "باغي المهرج", forbidden: ["أنف", "أحمر", "تقسيم", "شيتشيبوكاي", "روجر"] },
+      { word: "ميرا ميرا نو مي", forbidden: ["نار", "إيس", "سابو", "لوغيا", "كولوسيوم"] },
+      { word: "قرية فوشا", forbidden: ["لوفي", "ماكينو", "شانكس", "بداية", "طاحونة"] },
+      { word: "شيتشيبوكاي", forbidden: ["سبعة", "حكومة", "قراصنة", "إلغاء", "ميهوك"] },
+      { word: "غورا غورا نو مي", forbidden: ["زلزال", "لحية", "تيتش", "تدمير", "بحر"] },
+      { word: "أرلونغ", forbidden: ["قرش", "برمائي", "نامي", "أنف", "كوكوياشي"] },
+      { word: "كوبي", forbidden: ["بحرية", "وردي", "غارب", "هيلميبو", "لوفي"] },
+      { word: "تاشيغي", forbidden: ["سيوف", "نظارات", "سموكر", "زورو", "بحرية"] },
+      { word: "كارو", forbidden: ["بطة", "فيفي", "سريع", "ألاباستا", "ركوب"] },
+      { word: "أورانج تاون", forbidden: ["باغي", "كلب", "شوشو", "بلدة", "نامي"] },
+      { word: "يامي يامي نو مي", forbidden: ["ظلام", "تيتش", "سحب", "ثقب", "أسود"] },
+      { word: "داز بونز (مستر 1)", forbidden: ["فولاذ", "شفرات", "زورو", "كروكودايل", "باروك"] },
+      { word: "جايا (موك تاون)", forbidden: ["بيلامي", "تيتش", "فطيرة", "ذهب", "سماء"] },
+      { word: "ماكسيم", forbidden: ["إينيل", "طيران", "ذهب", "قمر", "سماء"] },
+      { word: "سايفر بول (CP9)", forbidden: ["حكومة", "اغتيال", "لوتشي", "إنيس لوبي", "روكوشيكي"] },
+      { word: "وايبر", forbidden: ["بازوكا", "شانديا", "إينيل", "دايال", "سماء"] },
+      { word: "فوكسي الثعلب الفضي", forbidden: ["تبطيء", "شعاع", "ديفي باك", "أنف", "أفرو"] },
+      { word: "هانا هانا نو مي", forbidden: ["روبين", "أيادي", "إخراج", "ورد", "جسد"] },
+      { word: "يورو", forbidden: ["ميهوك", "أسود", "سيف", "صليب", "أقوى"] },
+      { word: "سباندام", forbidden: ["فيل", "سيف", "روبين", "قناع", "باستر كول"] },
+      { word: "توم", forbidden: ["قطار", "بحري", "فرانكي", "آيسبرغ", "أورو جاكسون"] },
+      { word: "ريجيكت دايال", forbidden: ["وايبر", "سكايبيا", "إينيل", "ارتداد", "عشرة"] },
+      { word: "الجيش الثوري", forbidden: ["دراغون", "سابو", "حكومة", "بالتيغو", "ثورة"] },
+      { word: "بيرونا", forbidden: ["أشباح", "مظلة", "سلبية", "زورو", "ميهوك"] },
+      { word: "ريوما", forbidden: ["ساموراي", "شوسوي", "تنين", "بروك", "زورو"] },
+      { word: "كروكوس", forbidden: ["طبيب", "روجر", "لابون", "منارة", "رأس"] },
+      { word: "بالتيغو", forbidden: ["ثوري", "دراغون", "بيضاء", "مقر", "تيتش"] },
+      { word: "كوين ماما شانتير", forbidden: ["بيغ مام", "غناء", "كعك", "هول كيك", "روح"] },
+      { word: "أكاينو (ساكازوكي)", forbidden: ["حمم", "بركان", "إيس", "بحرية", "أدميرال"] },
+      { word: "سنتومارو", forbidden: ["فأس", "كيزارو", "باسيفيستا", "دفاع", "سومو"] },
+      { word: "أمازون ليلي", forbidden: ["نساء", "هانكوك", "أفاعي", "لوفي", "كوجا"] },
+      { word: "موتشي موتشي نو مي", forbidden: ["كاتاكوري", "لزوجة", "عجين", "لوفي", "باراميسيا"] },
+      { word: "الريفيري (المجلس)", forbidden: ["ملوك", "ماريجوا", "أربع سنوات", "فيفي", "عالم"] },
+      { word: "أورز جونيور", forbidden: ["قبعة", "إيس", "عملاق", "مارينفورد", "قش"] },
+      { word: "فيستا", forbidden: ["ورد", "سياف", "ميهوك", "سيفين", "لحية"] },
+      { word: "روسكاينا", forbidden: ["تدريب", "سنتين", "لوفي", "رايلي", "وحوش"] },
+      { word: "هودي جونز", forbidden: ["قرش", "حبوب", "يوجين", "كراهية", "أبيض"] },
+      { word: "أوتوهيمي", forbidden: ["ملكة", "توقيع", "يوجين", "شمس", "شيراهوشي"] },
+      { word: "اليونكو", forbidden: ["أربعة", "أباطرة", "عالم جديد", "شانكس", "كايدو"] },
+      { word: "سيزار كلاون", forbidden: ["غاز", "عالم", "بانك هازارد", "قلب", "ضحكة"] },
+      { word: "مونيه", forbidden: ["ثلج", "أجنحة", "سيزار", "زورو", "بانك هازارد"] },
+      { word: "بارتولوميو", forbidden: ["حاجز", "معجب", "لوفي", "أخضر", "دريسروزا"] },
+      { word: "ريبيكا", forbidden: ["دريسروزا", "كولوسيوم", "كيروس", "وردي", "درع"] },
+      { word: "غود فالي", forbidden: ["روكس", "روجر", "غارب", "اختفاء", "حادثة"] },
+      { word: "بيكا", forbidden: ["صخر", "صوت", "رفيع", "زورو", "دريسروزا"] },
+      { word: "شوغر", forbidden: ["دمى", "عنب", "أوسوب", "إغماء", "دوفلامينغو"] },
+      { word: "مونكي دي دراغون", forbidden: ["ثوري", "رياح", "لوفي", "أب", "وشم"] },
+      { word: "إلباف", forbidden: ["عمالقة", "محاربين", "أوسوب", "شانكس", "دوري"] },
+      { word: "بولار تانغ", forbidden: ["غواصة", "لاو", "صفراء", "قلب", "بحر"] },
+      { word: "إينواراشي", forbidden: ["كلب", "نهار", "زوو", "نيكوماموشي", "سيف"] },
+      { word: "كاروت", forbidden: ["أرنب", "جزر", "سولونغ", "بيدرو", "قمر"] },
+      { word: "كينيومون", forbidden: ["نار", "ثعلب", "ملابس", "مومونوسكي", "ساموراي"] },
+      { word: "جاك الجفاف", forbidden: ["ماموث", "زوو", "كايدو", "غاز", "كارثة"] },
+      { word: "باري باري نو مي", forbidden: ["حاجز", "بارتولوميو", "أصابع", "دريسروزا", "دفاع"] },
+      { word: "السيرافيم", forbidden: ["فيغابانك", "لوناري", "أجنحة", "شيتشيبوكاي", "نسخ"] },
+      { word: "تشارلوت بيروسبيرو", forbidden: ["حلوى", "لسان", "بيدرو", "ذراع", "بيغ مام"] },
+      { word: "تشارلوت بودينغ", forbidden: ["ثلاث", "عيون", "ذكريات", "سانجي", "زفاف"] },
+      { word: "فينسموك ريجو", forbidden: ["سم", "وردي", "أخت", "سانجي", "جيرما"] },
+      { word: "نابليون", forbidden: ["قبعة", "سيف", "بيغ مام", "روح", "هول كيك"] },
+      { word: "بروميثيوس", forbidden: ["شمس", "نار", "بيغ مام", "روح", "زيوس"] },
+      { word: "كوزوكي مومونوسكي", forbidden: ["تنين", "وردي", "أودين", "شوغون", "وانو"] },
+      { word: "لاف تيل (رافتيل)", forbidden: ["أخيرة", "ون بيس", "روجر", "ضحك", "بونيغليف"] }
     ];
 
     function shuffleArray(arr) {
@@ -916,10 +1009,8 @@
     }
 
     function distributeCardsRandomly() {
-      const shuffled = shuffleArray(ORIGINAL_CARDS);
-      const mid = Math.ceil(shuffled.length / 2);
-      team1.deck = shuffled.slice(0, mid);
-      team2.deck = shuffled.slice(mid);
+      team1.deck = shuffleArray(TEAM1_CARDS);
+      team2.deck = shuffleArray(TEAM2_CARDS);
       team1.skippedDeck = [];
       team2.skippedDeck = [];
       team1.currentIndex = 0;
@@ -1045,10 +1136,10 @@
     }
 
     function updateProgress() {
-      const t1Label = team1.inSkippedRound ? "متخطاة 1" : "فريق 1";
-      const t2Label = team2.inSkippedRound ? "متخطاة 2" : "فريق 2";
-      progressPillRight.textContent = `${t1Label}: ${Math.min(team1.currentIndex + 1, Math.max(1, team1.deck.length))} / ${team1.deck.length}`;
-      progressPillLeft.textContent = `${t2Label}: ${Math.min(team2.currentIndex + 1, Math.max(1, team2.deck.length))} / ${team2.deck.length}`;
+      const t1Prefix = team1.inSkippedRound ? "متخطاة: " : "";
+      const t2Prefix = team2.inSkippedRound ? "متخطاة: " : "";
+      progressPillRight.textContent = `${t1Prefix}${Math.min(team1.currentIndex + 1, Math.max(1, team1.deck.length))} / ${team1.deck.length}`;
+      progressPillLeft.textContent = `${t2Prefix}${Math.min(team2.currentIndex + 1, Math.max(1, team2.deck.length))} / ${team2.deck.length}`;
     }
 
     function updateDoubleUI() {
@@ -1102,7 +1193,7 @@
           const endCard = document.createElement("div");
           endCard.className = "game-card";
           endCard.style.setProperty("--target-x", activeTeam === 1 ? "25vw" : "-25vw");
-          endCard.innerHTML = `<div class="card-header">انتهت أسئلة فريق ${activeTeam}!</div><div class="divider"></div><div class="forbidden-list"><div class="forbidden-item">فريق 1: ${team1.score}</div><div class="forbidden-item">فريق 2: ${team2.score}</div></div>`;
+          endCard.innerHTML = `<div class="card-header">انتهت الأسئلة!</div><div class="divider"></div><div class="forbidden-list"><div class="forbidden-item" style="color:#1d4ed8">الأزرق: ${team1.score}</div><div class="forbidden-item" style="color:#b91c1c">الأحمر: ${team2.score}</div></div>`;
           stage.appendChild(endCard);
           updateProgress();
           renderDeck();
