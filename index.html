@@ -8,182 +8,90 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-dark: #2c1810;
+      --bg-mid: #3b2015;
+      --gold: #c59b5f;
+      --gold-light: #fde68a;
+      --cream: #f5e9d3;
+      --card-bg: #fffdf7;
+      --red: #b91c1c;
+      --card-scale: 1;
+      --timer-scale: 1;
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
       font-family: "Tajawal", sans-serif;
-      background-color: #2b1810;
-      color: #f5e9d3;
+      background: radial-gradient(circle at center, #462619 0%, #24120b 100%);
+      color: var(--cream);
     }
 
-    /* خلفية الطاولة الخشبية */
-    .table-surface {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at center, #4a2a1a 0%, #2b1810 68%, #1c0f0a 100%);
-    }
-
-    .rug-pattern {
-      position: fixed;
-      inset: 14px;
-      border: 2px solid rgba(197, 155, 95, 0.25);
-      border-radius: 24px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .rug-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px dashed rgba(197, 155, 95, 0.18);
-      border-radius: 18px;
-    }
-
-    /* تقسيم منطقة اللعب إلى قسمين: يمين (فريق 1) ويسار (فريق 2) */
-    .split-arena {
+    /* تقسيم الملعب إلى نصفين: يمين (فريق 1) ويسار (فريق 2) */
+    .court-bg {
       position: fixed;
       inset: 0;
-      display: flex;
-      direction: ltr;
-      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .arena-half {
-      flex: 1;
-      height: 100%;
+    .court-half {
       position: relative;
-      transition: background 0.3s ease;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .arena-half.left-side {
-      border-right: 2px dashed rgba(197, 155, 95, 0.28);
+    .court-half.team-1 {
+      border-left: 2px dashed rgba(197, 155, 95, 0.35);
     }
 
-    .arena-half.left-side.active-team {
-      background: radial-gradient(circle at center, rgba(248, 113, 113, 0.14) 0%, transparent 72%);
-    }
-
-    .arena-half.right-side.active-team {
-      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
-    }
-
-    /* شريط المؤقت العلوي */
-    .timer-bar {
-      direction: ltr;
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) scale(var(--timer-scale, 1));
-      transform-origin: center top;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(30, 16, 10, 0.9);
-      border: 2px solid #c59b5f;
-      border-radius: 999px;
-      padding: 6px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      transition: top 0.25s ease, left 0.25s ease, transform 0.2s ease;
-    }
-
-    .timer-bar.pos-top-left {
-      left: 16px;
-      transform: scale(var(--timer-scale, 1));
-      transform-origin: left top;
-    }
-
-    .timer-bar.pos-bottom-center {
-      top: auto;
-      bottom: 16px;
-      transform: translateX(-50%) scale(var(--timer-scale, 1));
-      transform-origin: center bottom;
-    }
-
-    .timer-display {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #f5e9d3;
-      min-width: 68px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
-    }
-
-    .timer-display.warning {
-      color: #f87171;
-      animation: pulseWarn 0.8s infinite alternate;
-    }
-
-    @keyframes pulseWarn {
-      from { opacity: 1; }
-      to { opacity: 0.45; }
-    }
-
-    .timer-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(197, 155, 95, 0.65);
-      background: rgba(197, 155, 95, 0.16);
-      color: #f5e9d3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .timer-btn:active {
-      transform: scale(0.9);
-      background: rgba(197, 155, 95, 0.38);
+    .court-half.active {
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.02) 70%);
+      box-shadow: inset 0 0 60px rgba(245, 158, 11, 0.12);
     }
 
     /* زر الإعدادات */
     .settings-toggle {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 60;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 2px solid #c59b5f;
+      border: 2px solid var(--gold);
       background: rgba(30, 16, 10, 0.88);
-      color: #f5e9d3;
+      color: var(--gold-light);
+      font-size: 1.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .settings-panel {
       position: fixed;
-      top: 68px;
-      right: 16px;
-      z-index: 60;
-      width: min(300px, calc(100vw - 32px));
+      top: 66px;
+      right: 14px;
+      z-index: 45;
+      width: 260px;
       background: rgba(30, 16, 10, 0.96);
-      border: 2px solid #c59b5f;
-      border-radius: 16px;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
       display: none;
       flex-direction: column;
       gap: 14px;
@@ -193,48 +101,205 @@
       display: flex;
     }
 
-    .setting-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.92rem;
-    }
-
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .seg-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(197, 155, 95, 0.45);
-      background: rgba(255, 255, 255, 0.05);
-      color: #f5e9d3;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: #c59b5f;
-      color: #2b1810;
+    .settings-group label {
+      display: block;
+      font-size: 0.85rem;
       font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--gold-light);
     }
 
-    .danger-btn {
+    .settings-group input[type="range"] {
       width: 100%;
-      padding: 8px 12px;
+      accent-color: #f59e0b;
+    }
+
+    .pos-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pos-btn {
+      flex: 1;
+      padding: 6px 4px;
       border-radius: 10px;
-      border: 1.5px solid #ef4444;
-      background: rgba(239, 68, 68, 0.18);
-      color: #fecaca;
+      border: 1.5px solid rgba(197, 155, 95, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
       font-family: inherit;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .pos-btn.active {
+      background: #f59e0b;
+      color: #1e100a;
+      border-color: #fde68a;
+    }
+
+    .reset-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: #b91c1c;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* عداد التقدم على اليمين واليسار */
+    .progress-pill {
+      position: fixed;
+      top: 16px;
+      z-index: 25;
+      background: rgba(30, 16, 10, 0.82);
+      border: 1.5px solid rgba(197, 155, 95, 0.5);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--cream);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .progress-pill.left-pill {
+      left: 16px;
+    }
+
+    .progress-pill.right-pill {
+      right: 70px;
+    }
+
+    /* المؤقت الثابت 40 ثانية */
+    .timer-widget {
+      position: fixed;
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(28, 14, 9, 0.94);
+      border: 2.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      transform-origin: center top;
+      transform: translateX(-50%) scale(var(--timer-scale));
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .timer-widget.pos-top-center {
+      top: 12px;
+      left: 50%;
+    }
+
+    .timer-widget.pos-top-left {
+      top: 64px;
+      left: 16px;
+      transform: scale(var(--timer-scale));
+      transform-origin: left top;
+    }
+
+    .timer-widget.pos-bottom-center {
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) scale(var(--timer-scale));
+      transform-origin: center bottom;
+    }
+
+    .timer-display {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      min-width: 72px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .timer-display.danger {
+      color: #f87171;
+      animation: pulseDanger 0.8s infinite alternate;
+    }
+
+    @keyframes pulseDanger {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .timer-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(197, 155, 95, 0.2);
+      color: var(--cream);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .timer-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* بطاقتا مضاعفة الجولة لكل فريق (بارزتان من الأعلى) */
+    .double-round-group {
+      position: fixed;
+      top: -16px;
+      z-index: 35;
+      display: flex;
+      gap: 10px;
+    }
+
+    .double-round-group.team-1-group {
+      right: 12%;
+    }
+
+    .double-round-group.team-2-group {
+      left: 12%;
+    }
+
+    .double-round-tab {
+      width: 96px;
+      height: 72px;
+      padding: 18px 6px 8px;
+      border-radius: 0 0 16px 16px;
+      border: 3px solid #f59e0b;
+      border-top: none;
+      background: linear-gradient(180deg, #5b21b6 0%, #7c3aed 100%);
+      color: #fde047;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.22s ease, opacity 0.2s ease;
+    }
+
+    .double-round-tab.active {
+      transform: translateY(14px);
+      background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+      border-color: #fde047;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.55), 0 0 0 3px rgba(253, 224, 71, 0.55);
+    }
+
+    .double-round-tab.used {
+      opacity: 0.35;
+      filter: grayscale(0.8);
+      cursor: not-allowed;
+      transform: translateY(-6px);
     }
 
     /* دكة البطاقات في منتصف الشاشة */
@@ -246,608 +311,563 @@
       transform: translate(-50%, -50%);
       width: 100px;
       height: 145px;
-      z-index: 18;
-      pointer-events: auto;
+      z-index: 20;
       cursor: pointer;
-      transition: all 0.35s ease;
     }
 
     .deck-card {
       position: absolute;
       inset: 0;
       border-radius: 14px;
-      background: radial-gradient(circle at center, #4a2c1d 0%, #2b1810 100%);
-      border: 3px solid #c59b5f;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+      border: 3px solid var(--gold);
+      background: linear-gradient(145deg, #4b2819 0%, #2a150c 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .deck-card::after {
       content: "";
       position: absolute;
-      inset: 10px;
-      border: 1.5px solid rgba(197, 155, 95, 0.5);
-      border-radius: 8px;
-      background: radial-gradient(circle at center, rgba(197, 155, 95, 0.18) 0%, transparent 65%);
+      inset: 8px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(197, 155, 95, 0.45);
       pointer-events: none;
     }
 
     .deck-logo {
       position: relative;
       z-index: 2;
-      width: 68%;
+      width: 72%;
       height: auto;
-      max-height: 68%;
       object-fit: contain;
       pointer-events: none;
-      opacity: 0.92;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .deck-fallback-text {
+      position: relative;
+      z-index: 2;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* زر إخفاء/إظهار البطاقة أسفل الدكة مباشرة */
+    .deck-hide-wrap {
+      position: fixed;
+      left: 50%;
+      top: calc(50% + 88px);
+      transform: translateX(-50%);
+      z-index: 28;
+    }
+
+    .deck-ctrl-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: rgba(30, 16, 10, 0.92);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    /* زر السكب في الأسفل تماماً على مستوى بطاقات النقاط */
+    .skip-bottom-btn {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 32;
+      padding: 10px 30px;
+      border-radius: 999px;
+      border: 2.5px solid #f59e0b;
+      background: rgba(30, 16, 10, 0.94);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
 
     /* منطقة عرض البطاقة الحالية */
     .stage {
       position: fixed;
       inset: 0;
+      z-index: 15;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 20;
       pointer-events: none;
     }
 
-    /* تصميم البطاقة */
     .game-card {
-      position: absolute;
-      width: min(38vw, 330px);
-      background-color: #f5e9d3;
-      border: 4px solid #3d2817;
-      border-radius: 20px;
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.55),
-        inset 0 0 28px rgba(139, 98, 56, 0.22);
-      overflow: hidden;
+      position: relative;
+      width: min(300px, 40vw);
+      min-height: 360px;
+      background: var(--card-bg);
+      color: #1f130d;
+      border-radius: 22px;
+      border: 5px solid var(--gold);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 18px 24px;
-      transform-origin: center center;
-      --target-x: 25vw;
-      --card-scale: 1;
-      animation: drawToTeamSide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      justify-content: flex-start;
+      pointer-events: auto;
+      transform: translateX(var(--target-x, 25vw)) scale(var(--card-scale));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
-    .game-card.side-right {
-      --target-x: 25vw;
-    }
-
-    .game-card.side-left {
-      --target-x: -25vw;
-    }
-
-    .game-card.moved {
-      animation: none;
-      opacity: 1;
-      transform: translate(var(--target-x), 0) scale(var(--card-scale)) rotate(0deg);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .game-card.hidden-card .card-header,
+    .game-card.hidden-card .divider,
+    .game-card.hidden-card .forbidden-list {
+      filter: blur(14px);
+      opacity: 0.25;
     }
 
     .game-card.exiting {
-      animation: exitCard 0.3s ease-in forwards;
+      opacity: 0;
+      transform: translateX(var(--target-x, 25vw)) translateY(-50px) scale(0.88);
     }
 
     .game-card.returning {
-      animation: returnToDeck 0.28s ease-in forwards;
+      opacity: 0;
+      transform: translateX(0) scale(0.7);
     }
 
-    /* البطاقات الخاصة (نقطتان) */
-    .game-card.card-special {
-      border-color: #b45309;
-      background-color: #fff8e7;
-      box-shadow: 0 20px 45px rgba(180, 83, 9, 0.45), inset 0 0 28px rgba(245, 158, 11, 0.25);
-    }
-
-    .game-card.card-special .card-header {
-      background: linear-gradient(135deg, #d97706, #92400e);
+    .double-round-badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #d97706, #f59e0b);
       color: #fff;
-    }
-
-    /* بطاقات التدبيل */
-    .game-card.card-double {
-      border-color: #7c3aed;
-      background-color: #faf5ff;
-      box-shadow: 0 20px 45px rgba(124, 58, 237, 0.45), inset 0 0 28px rgba(167, 139, 250, 0.25);
-    }
-
-    .game-card.card-double .card-header {
-      background: linear-gradient(135deg, #7c3aed, #4c1d95);
-      color: #fde047;
-    }
-
-    .special-badge {
-      margin-bottom: 10px;
-      padding: 3px 12px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 4px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
-    .card-special .special-badge {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #d97706;
-    }
-
-    .card-double .special-badge {
-      background: #ede9fe;
-      color: #5b21b6;
-      border: 1px solid #7c3aed;
+      border: 2px solid #fde047;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
     }
 
     .card-header {
       width: 100%;
-      background-color: #8b1e1e;
-      color: #f5e9d3;
+      background: var(--red);
+      color: #fff;
       text-align: center;
-      padding: 14px 10px;
-      border-radius: 12px;
-      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
       font-weight: 900;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .card-category {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #7c5836;
+      line-height: 1.3;
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.3);
     }
 
     .divider {
-      width: 82%;
+      width: 75%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, #a47e4f, transparent);
-      margin: 12px 0;
+      background: rgba(197, 155, 95, 0.6);
+      margin: 16px 0 12px;
     }
 
     .forbidden-list {
       width: 100%;
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      text-align: center;
+      gap: 10px;
+      align-items: center;
     }
 
     .forbidden-item {
-      font-size: clamp(1rem, 1.8vw, 1.25rem);
-      font-weight: 700;
-      color: #2b1810;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(139, 98, 56, 0.08);
+      width: 100%;
+      text-align: center;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      font-weight: 800;
+      color: #2c1810;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #f5ece0;
     }
 
-    @keyframes drawToTeamSide {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.32) rotate(-8deg);
-      }
-      100% {
-        opacity: 1;
-        transform: translate(var(--target-x), 0) scale(var(--card-scale)) rotate(0deg);
-      }
-    }
-
-    @keyframes exitCard {
-      0% {
-        opacity: 1;
-        transform: translate(var(--target-x), 0) scale(var(--card-scale)) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--target-x), -18vh) scale(calc(var(--card-scale) * 0.85)) rotate(6deg);
-      }
-    }
-
-    @keyframes returnToDeck {
-      0% {
-        opacity: 1;
-        transform: translate(var(--target-x), 0) scale(var(--card-scale)) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.32) rotate(-8deg);
-      }
-    }
-
-    /* زر التخطي */
-    .tap-zone-right {
-      position: fixed;
-      right: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 30;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 2px solid #c59b5f;
-      background: rgba(30, 16, 10, 0.85);
-      color: #f5e9d3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    /* بطاقة نقاط الفريق في الزاوية اليمنى السفلية لكل ملعب */
-    .team-score-widget {
-      direction: ltr;
+    /* بطاقات النقاط في الزوايا السفلية */
+    .score-widget {
       position: fixed;
       bottom: 18px;
       z-index: 32;
       display: flex;
       align-items: center;
       gap: 8px;
-      pointer-events: auto;
     }
 
-    .team-score-widget.team-1-widget {
+    .score-widget.team-1 {
       right: 18px;
     }
 
-    .team-score-widget.team-2-widget {
-      right: calc(50% + 14px);
+    .score-widget.team-2 {
+      left: 18px;
     }
 
-    .score-adjust-col {
+    .team-score-card {
+      min-width: 96px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      background: linear-gradient(160deg, #4b2819 0%, #26130b 100%);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-score-card.active {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.45), 0 12px 26px rgba(245, 158, 11, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .team-score-card:active {
+      transform: scale(0.94);
+    }
+
+    .team-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .team-score-num {
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .score-adj-col {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .score-adj-btn {
-      width: 34px;
-      height: 34px;
+    .adj-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
-      border: 2px solid rgba(245, 233, 211, 0.45);
-      background: rgba(38, 20, 13, 0.88);
-      color: #f5e9d3;
-      font-size: 1.25rem;
+      border: 1.5px solid var(--gold);
+      background: rgba(30, 16, 10, 0.92);
+      color: var(--gold-light);
+      font-size: 1.15rem;
       font-weight: 900;
-      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
-    .score-adj-btn:active {
-      transform: scale(0.9);
-      background: rgba(197, 155, 95, 0.35);
-    }
-
-    .team-deck-btn {
-      position: relative;
-      width: 82px;
-      height: 98px;
-      border-radius: 14px;
-      border: 3px solid rgba(197, 155, 95, 0.6);
-      background: radial-gradient(circle at center, #4a2c1d 0%, #2b1810 100%);
-      color: #f5e9d3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .team-deck-btn.active {
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(245, 233, 211, 0.8);
-    }
-
-    .team-deck-btn.team-1 {
-      border-color: #38bdf8;
-    }
-
-    .team-deck-btn.team-2 {
-      border-color: #f87171;
-    }
-
-    .team-score-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      min-width: 34px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      text-align: center;
-      color: #1c0f0a;
-      background: #f5e9d3;
-      border: 2px solid #3d2817;
-    }
-
-    .team-number {
-      font-size: 1.9rem;
-      font-weight: 900;
-    }
-
-    /* عداد التقدم الخفيف أسفل يسار */
-    .progress-pill {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 25;
-      background: rgba(30, 16, 10, 0.78);
-      border: 1.5px solid rgba(197, 155, 95, 0.45);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f5e9d3;
+    .adj-btn:active {
+      transform: scale(0.88);
     }
 
     /* تكييف الشاشات الصغيرة (الجوال) */
-    @media (max-width: 700px) {
+    @media (max-width: 720px) {
       .deck-anchor {
         width: 58px;
         height: 84px;
-        opacity: 0.9;
       }
-      .game-card {
-        width: min(44vw, 220px);
-        padding: 12px 10px 16px;
-        border-width: 3px;
+      .deck-hide-wrap {
+        top: calc(50% + 52px);
       }
-      .game-card.side-right {
-        --target-x: 24vw;
-      }
-      .game-card.side-left {
-        --target-x: -24vw;
-      }
-      .card-header {
-        font-size: clamp(1.05rem, 3.8vw, 1.4rem);
-        padding: 10px 6px;
-      }
-      .forbidden-item {
-        font-size: clamp(0.85rem, 3vw, 1.05rem);
-        padding: 4px 4px;
-      }
-      .team-score-widget {
-        bottom: 10px;
-        gap: 6px;
-      }
-      .team-score-widget.team-1-widget {
-        right: 10px;
-      }
-      .team-score-widget.team-2-widget {
-        right: calc(50% + 8px);
-      }
-      .team-deck-btn {
-        width: 60px;
-        height: 74px;
-      }
-      .team-number {
-        font-size: 1.45rem;
-      }
-      .score-adj-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 1rem;
-      }
-      .tap-zone-right {
-        right: 10px;
-        top: 66px;
-        transform: none;
-        width: 44px;
-        height: 44px;
-      }
-      .timer-bar {
-        top: 10px;
+      .deck-ctrl-btn {
+        font-size: 0.72rem;
         padding: 4px 10px;
+      }
+      .skip-bottom-btn {
+        bottom: 18px;
+        padding: 7px 20px;
+        font-size: 0.85rem;
+      }
+      .double-round-group {
+        gap: 6px;
+        top: -12px;
+      }
+      .double-round-group.team-1-group {
+        right: 8px;
+      }
+      .double-round-group.team-2-group {
+        left: 8px;
+      }
+      .double-round-tab {
+        width: 68px;
+        height: 56px;
+        font-size: 0.62rem;
+        padding: 14px 4px 6px;
+      }
+      .progress-pill {
+        top: 56px;
+        font-size: 0.72rem;
+        padding: 3px 8px;
+      }
+      .progress-pill.left-pill {
+        left: 8px;
+      }
+      .progress-pill.right-pill {
+        right: 8px;
+      }
+      .timer-widget {
+        padding: 5px 12px;
         gap: 6px;
       }
       .timer-display {
-        font-size: 1.1rem;
-        min-width: 48px;
+        font-size: 1.2rem;
+        min-width: 56px;
       }
       .timer-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+      }
+      .game-card {
+        width: min(168px, 44vw);
+        min-height: 250px;
+        padding: 12px 10px;
+        border-width: 3.5px;
+      }
+      .team-score-card {
+        min-width: 72px;
+        padding: 6px 10px;
+      }
+      .team-score-num {
+        font-size: 1.4rem;
+      }
+      .adj-btn {
         width: 26px;
         height: 26px;
+        font-size: 0.95rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="table-surface">
-    <div class="rug-pattern"></div>
 
-    <!-- تقسيم منطقة اللعب إلى قسمين: يمين (فريق 1) ويسار (فريق 2) -->
-    <div class="split-arena" aria-hidden="true">
-      <div id="arenaLeft" class="arena-half left-side"></div>
-      <div id="arenaRight" class="arena-half right-side active-team"></div>
+  <!-- تقسيم الملعب إلى نصفين -->
+  <div class="court-bg">
+    <div id="courtHalf1" class="court-half team-1 active"></div>
+    <div id="courtHalf2" class="court-half team-2"></div>
+  </div>
+
+  <!-- زر ولوحة الإعدادات -->
+  <button id="settingsToggle" class="settings-toggle" type="button" aria-label="الإعدادات">⚙️</button>
+  <div id="settingsPanel" class="settings-panel">
+    <div class="settings-group">
+      <label>حجم البطاقة</label>
+      <input id="cardScaleRange" type="range" min="0.7" max="1.35" step="0.05" value="1" />
     </div>
-
-    <!-- عداد البطاقة الحالية -->
-    <div id="progressPill" class="progress-pill">1 / 70</div>
-
-    <!-- المؤقت الثابت 40 ثانية -->
-    <div id="timerBar" class="timer-bar" aria-label="المؤقت">
-      <button id="timerToggleBtn" class="timer-btn" type="button" aria-label="بدء أو إيقاف مؤقت">▶</button>
-      <span id="timerDisplay" class="timer-display">00:40</span>
-      <button id="timerResetBtn" class="timer-btn" type="button" aria-label="إعادة ضبط المؤقت">■</button>
+    <div class="settings-group">
+      <label>حجم المؤقت</label>
+      <input id="timerScaleRange" type="range" min="0.7" max="2.0" step="0.05" value="1" />
     </div>
-
-    <!-- زر الإعدادات -->
-    <button id="settingsToggle" class="settings-toggle" type="button" aria-label="الإعدادات">⚙</button>
-
-    <!-- لوحة الإعدادات -->
-    <div id="settingsPanel" class="settings-panel" aria-label="لوحة الإعدادات">
-      <div class="setting-group">
-        <div class="setting-row">
-          <span>حجم البطاقة</span>
-          <span id="cardScaleVal">100%</span>
-        </div>
-        <input id="cardScaleRange" type="range" min="0.7" max="1.25" step="0.05" value="1" />
+    <div class="settings-group">
+      <label>مكان المؤقت</label>
+      <div class="pos-btns">
+        <button class="pos-btn active" data-pos="top-center" type="button">أعلى الوسط</button>
+        <button class="pos-btn" data-pos="top-left" type="button">أعلى اليسار</button>
+        <button class="pos-btn" data-pos="bottom-center" type="button">أسفل الوسط</button>
       </div>
-
-      <div class="setting-group">
-        <div class="setting-row">
-          <span>حجم المؤقت</span>
-          <span id="timerScaleVal">100%</span>
-        </div>
-        <input id="timerScaleRange" type="range" min="0.7" max="2.2" step="0.1" value="1" />
-      </div>
-
-      <div class="setting-group">
-        <span>مكان المؤقت</span>
-        <div class="setting-row">
-          <button class="seg-btn timer-pos-btn active" data-pos="top-center" type="button">أعلى الوسط</button>
-          <button class="seg-btn timer-pos-btn" data-pos="top-left" type="button">أعلى اليسار</button>
-          <button class="seg-btn timer-pos-btn" data-pos="bottom-center" type="button">أسفل الوسط</button>
-        </div>
-      </div>
-
-      <button id="resetGameBtn" class="danger-btn" type="button">إعادة الجولة من البداية</button>
     </div>
+    <button id="resetGameBtn" class="reset-btn" type="button">إعادة الجولة من البداية</button>
+  </div>
 
-    <!-- دكة البطاقات في منتصف الشاشة -->
-    <div id="deckAnchor" class="deck-anchor" aria-label="دكة البطاقات - انقر للرجوع"></div>
+  <!-- عدادا الأسئلة -->
+  <div id="progressPillRight" class="progress-pill right-pill">فريق 1: 1 / 35</div>
+  <div id="progressPillLeft" class="progress-pill left-pill">فريق 2: 1 / 35</div>
 
-    <!-- منطقة عرض البطاقة الحالية في ملعب الفريق النشط -->
-    <main id="stage" class="stage"></main>
+  <!-- المؤقت الثابت 40 ثانية -->
+  <div id="timerWidget" class="timer-widget pos-top-center">
+    <button id="timerPlayBtn" class="timer-btn" type="button" title="بدء / إيقاف مؤقت">▶</button>
+    <div id="timerDisplay" class="timer-display">00:40</div>
+    <button id="timerResetBtn" class="timer-btn" type="button" title="إعادة ضبط">↺</button>
+  </div>
 
-    <!-- زر الانتقال / التخطي -->
-    <button id="tapZoneRight" class="tap-zone-right" type="button" aria-label="تخطي إلى البطاقة التالية">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
+  <!-- بطاقتا مضاعفة الجولة لكل فريق -->
+  <div class="double-round-group team-1-group">
+    <button id="doubleRound1Btn1" class="double-round-tab" type="button">
+      <span>مضاعفة الجولة</span>
+      <span>×2</span>
     </button>
+    <button id="doubleRound1Btn2" class="double-round-tab" type="button">
+      <span>مضاعفة الجولة</span>
+      <span>×2</span>
+    </button>
+  </div>
+  <div class="double-round-group team-2-group">
+    <button id="doubleRound2Btn1" class="double-round-tab" type="button">
+      <span>مضاعفة الجولة</span>
+      <span>×2</span>
+    </button>
+    <button id="doubleRound2Btn2" class="double-round-tab" type="button">
+      <span>مضاعفة الجولة</span>
+      <span>×2</span>
+    </button>
+  </div>
 
-    <!-- بطاقة نقاط فريق 2 (الزاوية اليمنى السفلية للملعب الأيسر) -->
-    <div class="team-score-widget team-2-widget" aria-label="نقاط فريق 2">
-      <div class="score-adjust-col">
-        <button id="team2PlusBtn" class="score-adj-btn" type="button" aria-label="زيادة نقطة لفريق 2">+</button>
-        <button id="team2MinusBtn" class="score-adj-btn" type="button" aria-label="إنقاص نقطة من فريق 2">−</button>
-      </div>
-      <button id="team2Btn" class="team-deck-btn team-2" type="button" aria-label="فريق 2 - انقر للانتقال أو لتسجيل النقاط">
-        <span id="team2Score" class="team-score-badge">0</span>
-        <span class="team-number">2</span>
-      </button>
+  <!-- دكة البطاقات في منتصف الشاشة -->
+  <div id="deckAnchor" class="deck-anchor" title="انقر للرجوع للبطاقة السابقة"></div>
+
+  <!-- زر إخفاء/إظهار البطاقة أسفل الدكة -->
+  <div class="deck-hide-wrap">
+    <button id="toggleCardBtn" class="deck-ctrl-btn" type="button">إخفاء البطاقة</button>
+  </div>
+
+  <!-- منطقة عرض البطاقة الحالية -->
+  <div id="stage" class="stage"></div>
+
+  <!-- زر السكب في الأسفل تماماً -->
+  <button id="skipCardBtn" class="skip-bottom-btn" type="button">سكب</button>
+
+  <!-- بطاقة نقاط فريق 1 (الزاوية اليمنى السفلية) -->
+  <div class="score-widget team-1">
+    <div id="team1Card" class="team-score-card active">
+      <span class="team-label">فريق 1</span>
+      <span id="team1Score" class="team-score-num">0</span>
     </div>
+    <div class="score-adj-col">
+      <button id="team1Plus" class="adj-btn" type="button">+</button>
+      <button id="team1Minus" class="adj-btn" type="button">−</button>
+    </div>
+  </div>
 
-    <!-- بطاقة نقاط فريق 1 (الزاوية اليمنى السفلية للملعب الأيمن) -->
-    <div class="team-score-widget team-1-widget" aria-label="نقاط فريق 1">
-      <div class="score-adjust-col">
-        <button id="team1PlusBtn" class="score-adj-btn" type="button" aria-label="زيادة نقطة لفريق 1">+</button>
-        <button id="team1MinusBtn" class="score-adj-btn" type="button" aria-label="إنقاص نقطة من فريق 1">−</button>
-      </div>
-      <button id="team1Btn" class="team-deck-btn team-1 active" type="button" aria-label="فريق 1 - انقر للانتقال أو لتسجيل النقاط">
-        <span id="team1Score" class="team-score-badge">0</span>
-        <span class="team-number">1</span>
-      </button>
+  <!-- بطاقة نقاط فريق 2 (الزاوية اليسرى السفلية) -->
+  <div class="score-widget team-2">
+    <div class="score-adj-col">
+      <button id="team2Plus" class="adj-btn" type="button">+</button>
+      <button id="team2Minus" class="adj-btn" type="button">−</button>
+    </div>
+    <div id="team2Card" class="team-score-card">
+      <span class="team-label">فريق 2</span>
+      <span id="team2Score" class="team-score-num">0</span>
     </div>
   </div>
 
   <script>
-    const STATE_KEY = "onepiece_taboo_state_v3";
-    const PREFS_KEY = "onepiece_taboo_prefs_v3";
+    const STATE_KEY = "onepiece_taboo_state_v5";
+    const PREFS_KEY = "onepiece_taboo_prefs_v5";
     const FIXED_TIMER_SECONDS = 40;
 
-    // جميع البطاقات الـ 70 المصححة مع توزيع متوازن للبطاقات الخاصة والتدبيل
+    // جميع البطاقات (70 بطاقة)
     const ORIGINAL_CARDS = [
-      { id: 1, category: "جزيرة", title: "أرخبيل شابوندي", forbidden: ["فقاعات", "شجر", "مزاد", "تينريوبيتو", "قراصنة"] },
-      { id: 2, category: "سلاح", title: "سيف أنما", forbidden: ["زورو", "أودين", "قطع", "كايدو", "هاكي"] },
-      { id: 3, category: "شخصية", title: "دراكول ميهوك", forbidden: ["سياف", "أقوى", "عين الصقر", "يورو", "شيتشيبوكاي"] },
-      { id: 4, category: "جزيرة", title: "إنيس لوبي", forbidden: ["عدالة", "حكومة", "قضاء", "علم", "روبين"] },
-      { id: 5, category: "سفينة", title: "غوينغ ميري", forbidden: ["خشب", "رأس", "حرق", "طاقم لوفي", "خروف"] },
-      { id: 6, category: "أداة", title: "البونيغليف", forbidden: ["حجر", "أحمر", "تاريخ", "لغة", "روبين"] },
-      { id: 7, category: "شخصية", title: "سير كروكودايل", forbidden: ["رمل", "خطاف", "صحراء", "باروك", "ألاباستا"] },
-      { id: 8, category: "سلاح", title: "موراكوموغيري", forbidden: ["وايت بيرد", "ناغيناتا", "زلزال", "بحر", "مارينفورد"] },
-      { id: 9, category: "جزيرة", title: "بلاد وانو", forbidden: ["ساموراي", "كايدو", "مغلقة", "شلال", "زورو"] },
-      { id: 10, category: "أداة", title: "اللوغ بوس", forbidden: ["بوصلة", "إبرة", "بحر", "جزيرة", "مغناطيس"], type: "special" },
-      { id: 11, category: "مكان", title: "إمبل داون", forbidden: ["سجن", "مستويات", "ماجيلان", "بون كلاي", "هروب"] },
-      { id: 12, category: "شخصية", title: "ترافالغار دي ووتر لاو", forbidden: ["روم", "جراح", "قلب", "غواصة", "قبعة"] },
-      { id: 13, category: "جزيرة", title: "جزيرة زوو", forbidden: ["فيل", "مينك", "ضباب", "رايزو", "ظهر"] },
-      { id: 14, category: "سلاح", title: "نيداي كيتيتسو", forbidden: ["ملعون", "زورو", "لوفي", "غلاف", "حظ"] },
-      { id: 15, category: "مكان", title: "سكاي بيا", forbidden: ["سحاب", "إينيل", "ذهب", "جرس", "سفينة"] },
-      { id: 16, category: "شخصية", title: "بون كلاي", forbidden: ["بجعة", "تضحية", "وجه", "صداقة", "سجن"] },
-      { id: 17, category: "جزيرة", title: "مملكة ألاباستا", forbidden: ["صحراء", "فيفي", "كروكودايل", "مطر", "رمل"] },
-      { id: 18, category: "شخصية", title: "سيلفرز رايلي", forbidden: ["ملك الظلام", "روجر", "هاكي", "سباحة", "شابوندي"] },
-      { id: 19, category: "شخصية", title: "شيكي الأسد الذهبي", forbidden: ["طفو", "قدمين", "إمبل داون", "روجر", "سيفين"] },
-      { id: 20, category: "أداة", title: "فيفر كارد", forbidden: ["ورقة", "حياة", "إيس", "حرق", "اتجاه"], type: "double" },
-      { id: 21, category: "جزيرة", title: "بانك هازارد", forbidden: ["نار", "جليد", "أوكيجي", "أكاينو", "سيزار"] },
-      { id: 22, category: "شخصية", title: "تشارلوت كاتاكوري", forbidden: ["موتشي", "وشاح", "دونات", "مستقبل", "لوفي"] },
-      { id: 23, category: "سلاح", title: "شوسوي", forbidden: ["أسود", "ريوما", "ثريلر بارك", "زورو", "وانو"] },
-      { id: 24, category: "مكان", title: "مارينفورد", forbidden: ["حرب", "بحرية", "إعدام", "إيس", "لحية"] },
-      { id: 25, category: "شخصية", title: "كوزوكي أودين", forbidden: ["غليان", "زيت", "ساموراي", "سيفين", "كايدو"] },
-      { id: 26, category: "أداة", title: "دين دين موشي", forbidden: ["حلزون", "اتصال", "هاتف", "صوت", "صورة"] },
-      { id: 27, category: "جزيرة", title: "ثريلر بارك", forbidden: ["ظلال", "موريا", "بروك", "زومبي", "ضباب"] },
-      { id: 28, category: "شخصية", title: "بارتولوميو كوما", forbidden: ["نيكيو", "إرسال", "سفر", "كتاب", "باسيفيستا"], type: "special" },
-      { id: 29, category: "سلاح", title: "سيف غريفون", forbidden: ["شانكس", "شعر أحمر", "يونكو", "ذراع", "مارينفورد"] },
-      { id: 30, category: "جزيرة", title: "واتر سفن", forbidden: ["سفن", "نجارين", "أكوا لاغونا", "آيسبرغ", "فرانكي"] },
-      { id: 31, category: "شخصية", title: "ماركو العنقاء", forbidden: ["نار زرقاء", "طائر", "شفاء", "قائد", "لحية"] },
-      { id: 32, category: "أداة", title: "سلاح بلوتون", forbidden: ["أسلحة", "قديمة", "سفينة", "مخطط", "فرانكي"] },
-      { id: 33, category: "سفينة", title: "ثاوزند ساني", forbidden: ["أسد", "فرانكي", "كولا", "خشب", "طاقم"] },
-      { id: 34, category: "شخصية", title: "دونكيهوتي دوفلامينغو", forbidden: ["خيوط", "دريسروزا", "تينريوبيتو", "نظارات", "جوكر"] },
-      { id: 35, category: "جزيرة", title: "أوهارا", forbidden: ["شجرة", "باستر كول", "علماء", "كتب", "روبين"] },
-      { id: 36, category: "شخصية", title: "بورتغاس دي إيس", forbidden: ["نار", "أخ", "لوفي", "قبعة", "إعدام"] },
-      { id: 37, category: "سلاح", title: "وادو إيتشيمونجي", forbidden: ["أبيض", "كوينا", "زورو", "فم", "عهد"] },
-      { id: 38, category: "مكان", title: "دريسروزا", forbidden: ["دمى", "كولوسيوم", "دوفلامينغو", "قفص", "سابو"] },
-      { id: 39, category: "شخصية", title: "ماجيلان", forbidden: ["سم", "سجن", "إمبل داون", "حمام", "مدير"] },
-      { id: 40, category: "أداة", title: "أحجار الكايروسيكي", forbidden: ["بحر", "أصفاد", "فاكهة", "إضعاف", "شيطان"] },
-      { id: 41, category: "سفينة", title: "موبي ديك", forbidden: ["حوت", "أبيض", "لحية", "مارينفورد", "أبناء"] },
-      { id: 42, category: "شخصية", title: "جيمبي", forbidden: ["برمائي", "كاراتيه", "حوت", "قيادة", "طاقم"] },
-      { id: 43, category: "جزيرة", title: "أونيغاشيما", forbidden: ["جمجمة", "كايدو", "طيران", "غارة", "وانو"] },
-      { id: 44, category: "شخصية", title: "بوا هانكوك", forbidden: ["حجر", "حب", "أفاعي", "جزيرة", "لوفي"] },
-      { id: 45, category: "سلاح", title: "سيف رايو", forbidden: ["شيريو", "مطر", "سجن", "اختفاء", "أسود"] },
-      { id: 46, category: "جزيرة", title: "جزيرة اليوجين", forbidden: ["أعماق", "يوجين", "شمس", "نوح", "شيراهوشي"], type: "special" },
-      { id: 47, category: "شخصية", title: "كوزان (أوكيجي)", forbidden: ["جليد", "دراجة بحرية", "أدميرال", "كسل", "بحرية"] },
-      { id: 48, category: "أداة", title: "الأصداف (الدايالز)", forbidden: ["سماء", "صوت", "ضغط", "أوسوب", "سكاي بيا"] },
-      { id: 49, category: "شخصية", title: "إينيل", forbidden: ["برق", "سماء", "طبل", "قمر", "ذهب"] },
-      { id: 50, category: "سفينة", title: "باراتي", forbidden: ["مطعم", "زيف", "سمكة", "سانجي", "كريغ"] },
-      { id: 51, category: "مكان", title: "لوغ تاون", forbidden: ["إعدام", "روجر", "منصة", "برق", "بداية"] },
-      { id: 52, category: "شخصية", title: "كينغ (ألبير)", forbidden: ["لوناريا", "نار", "جناح", "كايدو", "قناع"], type: "double" },
-      { id: 53, category: "سلاح", title: "كابوتو", forbidden: ["مقلاع", "أوسوب", "خنفساء", "إنيس لوبي", "تصويب"] },
-      { id: 54, category: "جزيرة", title: "أرخبيل هول كيك", forbidden: ["بيغ مام", "حلوى", "سانجي", "زفاف", "كاتاكوري"] },
-      { id: 55, category: "شخصية", title: "روب لوتشي", forbidden: ["فهد", "حمامة", "CP9", "روبين", "عدالة"] },
-      { id: 56, category: "شخصية", title: "سموكر", forbidden: ["دخان", "سيجار", "بحرية", "لوغ تاون", "تاشيغي"] },
-      { id: 57, category: "أداة", title: "كرات رامبل", forbidden: ["تشوبر", "تحول", "دواء", "غزال", "وحش"] },
-      { id: 58, category: "جزيرة", title: "جزيرة دروم", forbidden: ["ثلج", "تشوبر", "هيلولوك", "كوريها", "طب"] },
-      { id: 59, category: "شخصية", title: "فوجيتورا (إيشو)", forbidden: ["أعمى", "جاذبية", "نيزك", "أدميرال", "نرد"] },
-      { id: 60, category: "جزيرة", title: "لونغ رينغ لونغ لاند", forbidden: ["فوكسي", "ديفي باك", "سباق", "أفرو", "جزيرة"] },
-      { id: 61, category: "شخصية", title: "يوستاس كيد", forbidden: ["مغناطيس", "ذراع", "حديد", "كيلر", "بيغ مام"] },
-      { id: 62, category: "جزيرة", title: "ليتل غاردن", forbidden: ["ديناصورات", "عمالقة", "دوري", "بروغي", "شمع"] },
-      { id: 63, category: "شخصية", title: "سابو", forbidden: ["ثوري", "نار", "أنبوب", "ندبة", "لوفي"] },
-      { id: 64, category: "سفينة", title: "سفينة نوح", forbidden: ["ضخمة", "يوجين", "أميرة", "تدمير", "فاندير"], type: "special" },
-      { id: 65, category: "أداة", title: "الأفرو", forbidden: ["شعر", "لوفي", "ملاكمة", "فوكسي", "قوة"] },
-      { id: 66, category: "شخصية", title: "فيشر تايغر", forbidden: ["تحرير", "عبيد", "شمس", "ماريجوا", "برمائي"] },
-      { id: 67, category: "مكان", title: "ماريجوا", forbidden: ["تينريوبيتو", "غوروسي", "عرش", "خط أحمر", "حكومة"] },
-      { id: 68, category: "سلاح", title: "سانداي كيتيتسو", forbidden: ["رمي", "ذراع", "حظ", "زورو", "لوغ تاون"] },
-      { id: 69, category: "شخصية", title: "مونكي دي غارب", forbidden: ["جد", "بحرية", "بطل", "قبضة", "لوفي"] },
-      { id: 70, category: "شخصية", title: "روكس دي زيبيك", forbidden: ["كابتن", "كايدو", "لحية", "فالي", "محظور"] }
+      { word: "مونكي دي لوفي", forbidden: ["قبعة القش", "مطاط", "غومو غومو", "ملك القراصنة", "شانكس"] },
+      { word: "رورونوا زورو", forbidden: ["ثلاث سيوف", "أخضر", "نائب القائد", "يضيع", "كويينا"] },
+      { word: "نامي", forbidden: ["ملاحة", "فلوس", "برتقال", "كليما تاكت", "آرلونغ"] },
+      { word: "أوسوب", forbidden: ["قناص", "كذاب", "أنف طويل", "سوغي كينغ", "كايا"] },
+      { word: "سانجي", forbidden: ["طباخ", "ساق سوداء", "نساء", "سجائر", "زيف"] },
+      { word: "البونيغليف", forbidden: ["حجر", "أحمر", "تاريخ", "لغة", "روبين"] },
+      { word: "توني توني تشوبر", forbidden: ["طبيب", "رنة", "غزل البنات", "رامبل بول", "أنف أزرق"] },
+      { word: "نيكو روبين", forbidden: ["آثار", "بونيغليف", "أوهاارا", "أيادي", "ملاك"] },
+      { word: "فرانكي", forbidden: ["سوبر", "كولا", "سايبورغ", "نجار", "ساني"] },
+      { word: "اللوغ بوس", forbidden: ["بوصلة", "غراند لاين", "جزيرة", "مغناطيس", "اتجاه"] },
+      { word: "بروك", forbidden: ["هيكل عظمي", "يوهوهو", "كمان", "لابون", "أفرو"] },
+      { word: "جينبي", forbidden: ["برمائي", "قرش الحوت", "كاراتيه", "تشيتشيبوكاي", "ربان"] },
+      { word: "شانكس", forbidden: ["شعر أحمر", "يونكو", "يد واحدة", "قبعة", "لوفي"] },
+      { word: "بورتغاس دي إيس", forbidden: ["نار", "أخو لوفي", "اللحية البيضاء", "مارينفورد", "وشم"] },
+      { word: "سابو", forbidden: ["ثوري", "أخ", "أنبوب", "ميرا ميرا", "دراغون"] },
+      { word: "ترافالغار لاو", forbidden: ["جراح", "روم", "قلب", "شامبلز", "كورازون"] },
+      { word: "مملكة ألاباستا", forbidden: ["صحراء", "فيفي", "كروكودايل", "مطر", "بلوتون"] },
+      { word: "سيلفرز رايلي", forbidden: ["ملك الظلام", "روجر", "هاكي", "سباحة", "شابوندي"] },
+      { word: "غولد دي روجر", forbidden: ["ملك القراصنة", "ون بيس", "إعدام", "رافتيل", "لوغ تاون"] },
+      { word: "فيفر كارد", forbidden: ["ورقة", "حياة", "إيس", "احتراق", "اتجاه"] },
+      { word: "ميهوك", forbidden: ["عين الصقر", "أقوى سياف", "يورو", "سيف أسود", "زورو"] },
+      { word: "اللحية البيضاء", forbidden: ["زلزال", "غورارارا", "أب", "عائلة", "مارينفورد"] },
+      { word: "اللحية السوداء", forbidden: ["ظلام", "تيتش", "فاكهتان", "زيههاها", "فطيرة"] },
+      { word: "كايدو", forbidden: ["تنين", "وانو", "أقوى مخلوق", "مضرب", "سكران"] },
+      { word: "بيغ مام", forbidden: ["أكل", "كعك", "أرواح", "شارلوت", "حفلة شاي"] },
+      { word: "أكاينو", forbidden: ["حمم", "أدميرال أسطول", "عدالة مطلقة", "إيس", "ساكازوكي"] },
+      { word: "أوكيجي", forbidden: ["جليد", "دراجة", "كسلان", "كوزان", "روبين"] },
+      { word: "بارتولوميو كوما", forbidden: ["ثوري", "وسادة", "إنجيل", "باسفيستا", "ثريللر بارك"] },
+      { word: "كيزارو", forbidden: ["ضوء", "بطيء الكلام", "بورسالينو", "نظارة", "شابوندي"] },
+      { word: "مونكي دي غارب", forbidden: ["جد لوفي", "قبضة", "بطل البحرية", "دونوت", "كوزان"] },
+      { word: "مونكي دي دراغون", forbidden: ["أبو لوفي", "الجيش الثوري", "أخطر رجل", "وشم", "رياح"] },
+      { word: "سير كروكودايل", forbidden: ["رمل", "خطاف", "سيجار", "ألاباستا", "باروك ووركس"] },
+      { word: "إينيل", forbidden: ["برق", "سكايبيا", "إله", "أذان طويلة", "قمر"] },
+      { word: "دونكيهوتي دوفلامينغو", forbidden: ["خيوط", "دريسروزا", "فلامنغو", "نظارات", "جوكر"] },
+      { word: "روب لوتشي", forbidden: ["فهد", "حمامة", "CP9", "إينيس لوبي", "روكوشيكي"] },
+      { word: "بوا هانكوك", forbidden: ["حجر", "إمبراطورة", "حب", "أمازون ليلي", "أفعى"] },
+      { word: "إمبوريو إيفانكوف", forbidden: ["هرمونات", "كاماباكا", "هيها", "إمبل داون", "ثوري"] },
+      { word: "ماجيلان", forbidden: ["سم", "إمبل داون", "مغص", "مدير", "هيدرا"] },
+      { word: "ماركو", forbidden: ["عنقاء", "لهب أزرق", "طبيب", "اللحية البيضاء", "شفاء"] },
+      { word: "كاتاكوري", forbidden: ["موتشي", "مراقبة", "مستقبل", "وشاح", "دونات"] },
+      { word: "كوزوكي أودين", forbidden: ["وانو", "غليان", "إنما", "تسعة أغماد", "روجر"] },
+      { word: "أراماكي (ريوكوغيو)", forbidden: ["غابة", "نبات", "أدميرال", "أكاينو", "وانو"] },
+      { word: "إيشو (فوجيتورا)", forbidden: ["أعمى", "جاذبية", "نيزك", "نرد", "دريسروزا"] },
+      { word: "سموكر", forbidden: ["دخان", "سيجارين", "تاشيغي", "سيف بحري", "لوغ تاون"] },
+      { word: "كوبي", forbidden: ["شعر وردي", "غارب", "بحرية", "حلم", "ألفيدا"] },
+      { word: "جزيرة اليوجين", forbidden: ["تحت الماء", "برمائيين", "شيراهوشي", "هودي", "شابوندي"] },
+      { word: "أورونغ", forbidden: ["منشار", "قرش", "نامي", "فلوس", "شرق أزرق"] },
+      { word: "باغي", forbidden: ["مهرج", "أنف أحمر", "تقطيع", "يونكو", "كروس غيلد"] },
+      { word: "ياماتو", forbidden: ["ابنة كايدو", "أودين", "قرون", "وانو", "مضرب"] },
+      { word: "كوين", forbidden: ["ديناصور", "رقص", "وباء", "أونغاشيما", "زومبي"] },
+      { word: "جوي بوي", forbidden: ["القرن الفارغ", "نيكا", "بونيغليف", "نوح", "ضحك"] },
+      { word: "كينغ (ألبير)", forbidden: ["لوناري", "نار", "أجنحة سوداء", "قناع", "كايدو"] },
+      { word: "مومونوسكي", forbidden: ["تنين وردي", "شوغون", "وانو", "أودين", "طفل"] },
+      { word: "فيفي", forbidden: ["أميرة", "ألاباستا", "كارو", "شعر أزرق", "وداع"] },
+      { word: "كارو", forbidden: ["بطة", "فيفي", "سريع", "ألاباستا", "خوذة"] },
+      { word: "سفينة غوينغ ميري", forbidden: ["خروف", "إينيس لوبي", "حرق", "أوسوب", "وداع"] },
+      { word: "سفينة ثاوزند ساني", forbidden: ["أسد", "فرانكي", "كولا", "شجر آدم", "ثانية"] },
+      { word: "أينيس لوبي", forbidden: ["بوابة العدالة", "روبين", "حريق", "قضائية", "CP9"] },
+      { word: "مارينفورد", forbidden: ["حرب", "إيس", "اللحية البيضاء", "أكاينو", "ساحة"] },
+      { word: "دريسروزا", forbidden: ["لعب", "دوفلامينغو", "قفص الطيور", "ريبيكا", "سيروس"] },
+      { word: "وانو", forbidden: ["ساموراي", "كايدو", "منغلقة", "ساكورا", "أودين"] },
+      { word: "شابوندي", forbidden: ["فقاعات", "كوما", "رايلي", "تنريوبيتو", "طلاء"] },
+      { word: "الهاكي الملكي", forbidden: ["إغماء", "نادر", "إرادة", "طلاء", "أسود"] },
+      { word: "سفينة نوح", forbidden: ["عملاقة", "جزيرة اليوجين", "ملوك البحر", "فاندر ديكين", "تدمير"] },
+      { word: "فيغابانك", forbidden: ["عبقري", "إيغهيد", "دماغ", "أطلس", "ساتيلايت"] },
+      { word: "إيمو ساما", forbidden: ["العرش الفارغ", "حكومة العالم", "فراشات", "لولوسيا", "ظل"] },
+      { word: "الجيروسي", forbidden: ["خمسة شيوخ", "ماريغوا", "ساتورن", "سلطة", "شياطين"] },
+      { word: "ألفا", forbidden: ["سيوف", "تجارب", "بوني", "حكومة", "مرض"] },
+      { word: "الزوارق البحرية (الكالوم بيلت)", forbidden: ["هدوء", "ملوك البحر", "حجر بحر", "أمازون ليلي", "إمبل داون"] },
+      { word: "روكس دي زيبيك", forbidden: ["غود فالي", "روجر", "غارب", "كايدو", "طاقم"] }
     ];
 
-    let deck = [...ORIGINAL_CARDS];
-    let skippedDeck = [];
-    let currentIndex = 0;
-    let isAnimating = false;
-    let team1 = { score: 0, cards: [] };
-    let team2 = { score: 0, cards: [] };
-    let activeTeam = 1;
-    let inSkippedRound = false;
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
+    function createTeamState() {
+      return {
+        score: 0,
+        cards: [],
+        deck: [],
+        skippedDeck: [],
+        currentIndex: 0,
+        inSkippedRound: false,
+        doubleUsed: [false, false]
+      };
+    }
+
+    let isAnimating = false;
+    let team1 = createTeamState();
+    let team2 = createTeamState();
+    let activeTeam = 1;
+    let isCardHidden = false;
+    let doubleRoundActive = false;
+    let activeDoubleSlot = -1;
     let prefs = {
       cardScale: 1,
       timerScale: 1,
@@ -857,37 +877,87 @@
     let timerRemaining = FIXED_TIMER_SECONDS;
     let timerInterval = null;
 
+    const courtHalf1 = document.getElementById("courtHalf1");
+    const courtHalf2 = document.getElementById("courtHalf2");
     const stage = document.getElementById("stage");
     const deckAnchor = document.getElementById("deckAnchor");
-    const tapZoneRight = document.getElementById("tapZoneRight");
-    const progressPill = document.getElementById("progressPill");
-    const team1Btn = document.getElementById("team1Btn");
-    const team2Btn = document.getElementById("team2Btn");
-    const team1ScoreEl = document.getElementById("team1Score");
-    const team2ScoreEl = document.getElementById("team2Score");
-    const team1PlusBtn = document.getElementById("team1PlusBtn");
-    const team1MinusBtn = document.getElementById("team1MinusBtn");
-    const team2PlusBtn = document.getElementById("team2PlusBtn");
-    const team2MinusBtn = document.getElementById("team2MinusBtn");
-    const arenaLeft = document.getElementById("arenaLeft");
-    const arenaRight = document.getElementById("arenaRight");
-
-    const timerBar = document.getElementById("timerBar");
+    const toggleCardBtn = document.getElementById("toggleCardBtn");
+    const skipCardBtn = document.getElementById("skipCardBtn");
+    const progressPillLeft = document.getElementById("progressPillLeft");
+    const progressPillRight = document.getElementById("progressPillRight");
+    const timerWidget = document.getElementById("timerWidget");
     const timerDisplay = document.getElementById("timerDisplay");
-    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerPlayBtn = document.getElementById("timerPlayBtn");
     const timerResetBtn = document.getElementById("timerResetBtn");
-
     const settingsToggle = document.getElementById("settingsToggle");
     const settingsPanel = document.getElementById("settingsPanel");
     const cardScaleRange = document.getElementById("cardScaleRange");
-    const cardScaleVal = document.getElementById("cardScaleVal");
     const timerScaleRange = document.getElementById("timerScaleRange");
-    const timerScaleVal = document.getElementById("timerScaleVal");
-    const timerPosBtns = document.querySelectorAll(".timer-pos-btn");
     const resetGameBtn = document.getElementById("resetGameBtn");
+    const team1Card = document.getElementById("team1Card");
+    const team2Card = document.getElementById("team2Card");
+    const team1ScoreEl = document.getElementById("team1Score");
+    const team2ScoreEl = document.getElementById("team2Score");
+    const team1Plus = document.getElementById("team1Plus");
+    const team1Minus = document.getElementById("team1Minus");
+    const team2Plus = document.getElementById("team2Plus");
+    const team2Minus = document.getElementById("team2Minus");
+    const doubleRound1Btns = [
+      document.getElementById("doubleRound1Btn1"),
+      document.getElementById("doubleRound1Btn2")
+    ];
+    const doubleRound2Btns = [
+      document.getElementById("doubleRound2Btn1"),
+      document.getElementById("doubleRound2Btn2")
+    ];
+
+    function getActiveTeamObj() {
+      return activeTeam === 1 ? team1 : team2;
+    }
+
+    function distributeCardsRandomly() {
+      const shuffled = shuffleArray(ORIGINAL_CARDS);
+      const mid = Math.ceil(shuffled.length / 2);
+      team1.deck = shuffled.slice(0, mid);
+      team2.deck = shuffled.slice(mid);
+      team1.skippedDeck = [];
+      team2.skippedDeck = [];
+      team1.currentIndex = 0;
+      team2.currentIndex = 0;
+      team1.inSkippedRound = false;
+      team2.inSkippedRound = false;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify({ team1, team2, activeTeam }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) {
+          distributeCardsRandomly();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.team1?.deck?.length || !parsed.team2?.deck?.length) {
+          distributeCardsRandomly();
+          return;
+        }
+        team1 = parsed.team1;
+        team2 = parsed.team2;
+        activeTeam = parsed.activeTeam === 2 ? 2 : 1;
+      } catch (e) {
+        distributeCardsRandomly();
+      }
+    }
 
     function savePrefs() {
-      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch (e) {}
     }
 
     function loadPrefs() {
@@ -900,184 +970,169 @@
     }
 
     function applyPrefs() {
-      const currentCard = stage.querySelector(".game-card");
-      if (currentCard) currentCard.style.setProperty("--card-scale", prefs.cardScale);
-      if (cardScaleRange) cardScaleRange.value = prefs.cardScale;
-      if (cardScaleVal) cardScaleVal.textContent = Math.round(prefs.cardScale * 100) + "%";
-
-      if (timerBar) {
-        timerBar.style.setProperty("--timer-scale", prefs.timerScale);
-        timerBar.classList.remove("pos-top-left", "pos-bottom-center");
-        if (prefs.timerPos === "top-left") timerBar.classList.add("pos-top-left");
-        if (prefs.timerPos === "bottom-center") timerBar.classList.add("pos-bottom-center");
-      }
-      if (timerScaleRange) timerScaleRange.value = prefs.timerScale;
-      if (timerScaleVal) timerScaleVal.textContent = Math.round(prefs.timerScale * 100) + "%";
-      timerPosBtns.forEach(btn => {
+      document.documentElement.style.setProperty("--card-scale", prefs.cardScale);
+      document.documentElement.style.setProperty("--timer-scale", prefs.timerScale);
+      cardScaleRange.value = prefs.cardScale;
+      timerScaleRange.value = prefs.timerScale;
+      timerWidget.classList.remove("pos-top-center", "pos-top-left", "pos-bottom-center");
+      timerWidget.classList.add(`pos-${prefs.timerPos}`);
+      document.querySelectorAll(".pos-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.pos === prefs.timerPos);
       });
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify({
-          deck,
-          skippedDeck,
-          currentIndex,
-          team1,
-          team2,
-          activeTeam,
-          inSkippedRound
-        }));
-      } catch (e) {}
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.deck) || !parsed.deck.length) return false;
-        deck = parsed.deck;
-        skippedDeck = Array.isArray(parsed.skippedDeck) ? parsed.skippedDeck : [];
-        currentIndex = typeof parsed.currentIndex === "number" ? parsed.currentIndex : 0;
-        team1 = parsed.team1 || { score: 0, cards: [] };
-        team2 = parsed.team2 || { score: 0, cards: [] };
-        activeTeam = parsed.activeTeam === 2 ? 2 : 1;
-        inSkippedRound = Boolean(parsed.inSkippedRound);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
     function renderDeck() {
       deckAnchor.innerHTML = "";
-      const visibleLayers = Math.min(5, Math.max(1, deck.length - currentIndex));
+      const t = getActiveTeamObj();
+      const remaining = Math.max(0, t.deck.length - t.currentIndex);
+      const visibleLayers = Math.min(5, Math.max(1, remaining));
+
       for (let i = 0; i < visibleLayers; i++) {
         const cardBack = document.createElement("div");
         cardBack.className = "deck-card";
-        const offset = (visibleLayers - 1 - i) * 3;
-        cardBack.style.transform = `translate(${-offset}px, ${-offset}px)`;
+        cardBack.style.transform = `translate(${-i * 2.5}px, ${-i * 2.5}px)`;
         if (i === visibleLayers - 1) {
-          const logo = document.createElement("img");
-          logo.src = "logo.png";
-          logo.className = "deck-logo";
-          logo.alt = "";
-          logo.onerror = () => logo.remove();
-          cardBack.appendChild(logo);
+          const img = document.createElement("img");
+          img.src = "logo.png";
+          img.className = "deck-logo";
+          img.alt = "شعار";
+          img.onerror = () => {
+            img.remove();
+            const fallback = document.createElement("div");
+            fallback.className = "deck-fallback-text";
+            fallback.textContent = "قول بس لا تقول";
+            cardBack.appendChild(fallback);
+          };
+          cardBack.appendChild(img);
         }
         deckAnchor.appendChild(cardBack);
-      }
-    }
-
-    function updateProgress() {
-      const label = inSkippedRound ? "تخطي: " : "";
-      progressPill.textContent = `${label}${Math.min(currentIndex + 1, deck.length)} / ${deck.length}`;
-    }
-
-    function updateTeamUI() {
-      team1ScoreEl.textContent = team1.score;
-      team2ScoreEl.textContent = team2.score;
-      team1Btn.classList.toggle("active", activeTeam === 1);
-      team2Btn.classList.toggle("active", activeTeam === 2);
-      arenaRight.classList.toggle("active-team", activeTeam === 1);
-      arenaLeft.classList.toggle("active-team", activeTeam === 2);
-
-      const currentCard = stage.querySelector(".game-card");
-      if (currentCard) {
-        const wasRight = currentCard.classList.contains("side-right");
-        const isNowRight = activeTeam === 1;
-        if (wasRight !== isNowRight) currentCard.classList.add("moved");
-        currentCard.classList.toggle("side-right", isNowRight);
-        currentCard.classList.toggle("side-left", !isNowRight);
       }
     }
 
     function createCardElement(data) {
       const card = document.createElement("div");
       card.className = "game-card";
-      card.classList.add(activeTeam === 1 ? "side-right" : "side-left");
-      if (data.type === "special") card.classList.add("card-special");
-      if (data.type === "double") card.classList.add("card-double");
-      card.style.setProperty("--card-scale", prefs.cardScale);
+      if (isCardHidden) card.classList.add("hidden-card");
+      card.style.setProperty("--target-x", activeTeam === 1 ? "25vw" : "-25vw");
 
-      if (data.type === "special" || data.type === "double") {
+      if (doubleRoundActive) {
         const badge = document.createElement("div");
-        badge.className = "special-badge";
-        badge.textContent = data.type === "double" ? "تدبيل النقاط الحالية ×2" : "سؤال خاص • نقطتان";
+        badge.className = "double-round-badge";
+        badge.textContent = "مضاعفة الجولة ×2";
         card.appendChild(badge);
       }
 
       const header = document.createElement("div");
       header.className = "card-header";
-      header.textContent = data.title;
-      card.appendChild(header);
-
-      const cat = document.createElement("div");
-      cat.className = "card-category";
-      cat.textContent = data.category;
-      card.appendChild(cat);
+      header.textContent = data.word;
 
       const divider = document.createElement("div");
       divider.className = "divider";
-      card.appendChild(divider);
 
-      const list = document.createElement("ul");
+      const list = document.createElement("div");
       list.className = "forbidden-list";
-      data.forbidden.forEach(word => {
-        const li = document.createElement("li");
-        li.className = "forbidden-item";
-        li.textContent = word;
-        list.appendChild(li);
+      data.forbidden.forEach((word) => {
+        const item = document.createElement("div");
+        item.className = "forbidden-item";
+        item.textContent = word;
+        list.appendChild(item);
       });
-      card.appendChild(list);
 
+      card.appendChild(header);
+      card.appendChild(divider);
+      card.appendChild(list);
       return card;
+    }
+
+    function updateProgress() {
+      const t1Label = team1.inSkippedRound ? "متخطاة 1" : "فريق 1";
+      const t2Label = team2.inSkippedRound ? "متخطاة 2" : "فريق 2";
+      progressPillRight.textContent = `${t1Label}: ${Math.min(team1.currentIndex + 1, Math.max(1, team1.deck.length))} / ${team1.deck.length}`;
+      progressPillLeft.textContent = `${t2Label}: ${Math.min(team2.currentIndex + 1, Math.max(1, team2.deck.length))} / ${team2.deck.length}`;
+    }
+
+    function updateDoubleUI() {
+      doubleRound1Btns.forEach((btn, idx) => {
+        const isActive = doubleRoundActive && activeTeam === 1 && activeDoubleSlot === idx;
+        btn.classList.toggle("active", isActive);
+        btn.classList.toggle("used", team1.doubleUsed[idx] && !isActive);
+      });
+      doubleRound2Btns.forEach((btn, idx) => {
+        const isActive = doubleRoundActive && activeTeam === 2 && activeDoubleSlot === idx;
+        btn.classList.toggle("active", isActive);
+        btn.classList.toggle("used", team2.doubleUsed[idx] && !isActive);
+      });
+
+      const currentCard = stage.querySelector(".game-card");
+      if (!currentCard) return;
+      let existingBadge = currentCard.querySelector(".double-round-badge");
+      if (doubleRoundActive) {
+        if (!existingBadge) {
+          existingBadge = document.createElement("div");
+          existingBadge.className = "double-round-badge";
+          existingBadge.textContent = "مضاعفة الجولة ×2";
+          currentCard.prepend(existingBadge);
+        }
+      } else if (existingBadge) {
+        existingBadge.remove();
+      }
+    }
+
+    function updateTeamUI() {
+      team1ScoreEl.textContent = team1.score;
+      team2ScoreEl.textContent = team2.score;
+      team1Card.classList.toggle("active", activeTeam === 1);
+      team2Card.classList.toggle("active", activeTeam === 2);
+      courtHalf1.classList.toggle("active", activeTeam === 1);
+      courtHalf2.classList.toggle("active", activeTeam === 2);
+      updateDoubleUI();
     }
 
     function showCurrentCard() {
       stage.innerHTML = "";
-      if (currentIndex >= deck.length) {
-        if (skippedDeck.length > 0) {
-          deck = [...skippedDeck];
-          skippedDeck = [];
-          currentIndex = 0;
-          inSkippedRound = true;
+      const t = getActiveTeamObj();
+      if (t.currentIndex >= t.deck.length) {
+        if (t.skippedDeck.length > 0) {
+          t.deck = [...t.skippedDeck];
+          t.skippedDeck = [];
+          t.currentIndex = 0;
+          t.inSkippedRound = true;
           saveState();
         } else {
           const endCard = document.createElement("div");
-          endCard.className = "game-card side-right";
-          endCard.style.setProperty("--target-x", "0vw");
-          endCard.innerHTML = `<div class="card-header">انتهت الأسئلة!</div><div class="divider"></div><div class="forbidden-item">فريق 1: ${team1.score}</div><div class="forbidden-item">فريق 2: ${team2.score}</div>`;
+          endCard.className = "game-card";
+          endCard.style.setProperty("--target-x", activeTeam === 1 ? "25vw" : "-25vw");
+          endCard.innerHTML = `<div class="card-header">انتهت أسئلة فريق ${activeTeam}!</div><div class="divider"></div><div class="forbidden-list"><div class="forbidden-item">فريق 1: ${team1.score}</div><div class="forbidden-item">فريق 2: ${team2.score}</div></div>`;
           stage.appendChild(endCard);
-          progressPill.textContent = "انتهت الجولة";
+          updateProgress();
           renderDeck();
+          updateTeamUI();
           return;
         }
       }
-      stage.appendChild(createCardElement(deck[currentIndex]));
+      stage.appendChild(createCardElement(t.deck[t.currentIndex]));
       renderDeck();
       updateProgress();
       updateTeamUI();
     }
 
     function goToNextCard(isSkip = true) {
-      if (isAnimating || currentIndex >= deck.length) return;
+      const t = getActiveTeamObj();
+      if (isAnimating || t.currentIndex >= t.deck.length) return;
       isAnimating = true;
-      if (isSkip) skippedDeck.push(deck[currentIndex]);
+      if (isSkip) t.skippedDeck.push(t.deck[t.currentIndex]);
 
       const currentCard = stage.querySelector(".game-card");
       if (currentCard) {
         currentCard.classList.add("exiting");
         setTimeout(() => {
-          currentIndex++;
+          t.currentIndex++;
           saveState();
           showCurrentCard();
           isAnimating = false;
-        }, 280);
+        }, 250);
       } else {
-        currentIndex++;
+        t.currentIndex++;
         saveState();
         showCurrentCard();
         isAnimating = false;
@@ -1085,66 +1140,73 @@
     }
 
     function goToPrevCard() {
-      if (isAnimating || currentIndex <= 0) return;
+      const t = getActiveTeamObj();
+      if (isAnimating || t.currentIndex <= 0) return;
       isAnimating = true;
       const currentCard = stage.querySelector(".game-card");
       if (currentCard) {
         currentCard.classList.add("returning");
         setTimeout(() => {
-          currentIndex--;
+          t.currentIndex--;
           saveState();
           showCurrentCard();
           isAnimating = false;
-        }, 260);
+        }, 240);
       } else {
-        currentIndex--;
+        t.currentIndex--;
         saveState();
         showCurrentCard();
         isAnimating = false;
       }
     }
 
-    function handleTeamDeckClick(teamNumber) {
+    function toggleCardVisibility() {
+      isCardHidden = !isCardHidden;
+      toggleCardBtn.textContent = isCardHidden ? "إظهار البطاقة" : "إخفاء البطاقة";
+      const currentCard = stage.querySelector(".game-card");
+      if (currentCard) currentCard.classList.toggle("hidden-card", isCardHidden);
+    }
+
+    function handleTeamCardClick(teamNumber) {
       if (activeTeam !== teamNumber) {
         activeTeam = teamNumber;
-        updateTeamUI();
+        doubleRoundActive = false;
+        activeDoubleSlot = -1;
         saveState();
+        showCurrentCard();
         return;
       }
-      if (isAnimating || currentIndex < 0 || currentIndex >= deck.length) return;
-
-      const cardData = deck[currentIndex];
-      const team = teamNumber === 1 ? team1 : team2;
-      team.cards.push(cardData);
-      if (cardData.type === "double") {
-        team.score *= 2;
-      } else if (cardData.type === "special") {
-        team.score += 2;
-      } else {
-        team.score += 1;
-      }
+      const t = getActiveTeamObj();
+      if (isAnimating || t.currentIndex >= t.deck.length) return;
+      t.cards.push(t.deck[t.currentIndex]);
+      t.score += doubleRoundActive ? 2 : 1;
       updateTeamUI();
       saveState();
       goToNextCard(false);
     }
 
-    function adjustTeamScore(teamNumber, delta) {
-      const team = teamNumber === 1 ? team1 : team2;
-      team.score = Math.max(0, team.score + delta);
-      updateTeamUI();
+    function activateDoubleRound(teamNumber, slotIdx) {
+      if (activeTeam !== teamNumber) {
+        activeTeam = teamNumber;
+        doubleRoundActive = false;
+        activeDoubleSlot = -1;
+        showCurrentCard();
+      }
+      const t = teamNumber === 1 ? team1 : team2;
+      if (t.doubleUsed[slotIdx]) return;
+      t.doubleUsed[slotIdx] = true;
+      doubleRoundActive = true;
+      activeDoubleSlot = slotIdx;
+      updateDoubleUI();
       saveState();
     }
 
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
     function updateTimerUI() {
-      timerDisplay.textContent = formatTime(timerRemaining);
-      timerDisplay.classList.toggle("warning", timerRemaining <= 10 && timerRemaining > 0);
-      timerToggleBtn.textContent = timerInterval ? "❚❚" : "▶";
+      const m = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+      const s = String(timerRemaining % 60).padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+      timerDisplay.classList.toggle("danger", timerRemaining <= 10 && timerRemaining > 0);
+      timerPlayBtn.textContent = timerInterval ? "❚❚" : "▶";
     }
 
     function toggleTimer() {
@@ -1159,6 +1221,9 @@
             timerRemaining = 0;
             clearInterval(timerInterval);
             timerInterval = null;
+            doubleRoundActive = false;
+            activeDoubleSlot = -1;
+            updateDoubleUI();
           }
           updateTimerUI();
         }, 1000);
@@ -1176,78 +1241,66 @@
     }
 
     function resetGame() {
-      deck = [...ORIGINAL_CARDS];
-      skippedDeck = [];
-      currentIndex = 0;
-      team1 = { score: 0, cards: [] };
-      team2 = { score: 0, cards: [] };
+      team1 = createTeamState();
+      team2 = createTeamState();
+      distributeCardsRandomly();
       activeTeam = 1;
-      inSkippedRound = false;
+      isCardHidden = false;
+      doubleRoundActive = false;
+      activeDoubleSlot = -1;
+      toggleCardBtn.textContent = "إخفاء البطاقة";
       resetTimer();
       saveState();
       showCurrentCard();
       settingsPanel.classList.remove("open");
     }
 
-    // الأحداث
-    tapZoneRight.addEventListener("click", () => goToNextCard(true));
-    deckAnchor.addEventListener("click", () => goToPrevCard());
-    team1Btn.addEventListener("click", () => handleTeamDeckClick(1));
-    team2Btn.addEventListener("click", () => handleTeamDeckClick(2));
-    team1PlusBtn.addEventListener("click", () => adjustTeamScore(1, 1));
-    team1MinusBtn.addEventListener("click", () => adjustTeamScore(1, -1));
-    team2PlusBtn.addEventListener("click", () => adjustTeamScore(2, 1));
-    team2MinusBtn.addEventListener("click", () => adjustTeamScore(2, -1));
-    timerToggleBtn.addEventListener("click", toggleTimer);
+    // ربط الأحداث
+    deckAnchor.addEventListener("click", goToPrevCard);
+    toggleCardBtn.addEventListener("click", toggleCardVisibility);
+    skipCardBtn.addEventListener("click", () => goToNextCard(true));
+    team1Card.addEventListener("click", () => handleTeamCardClick(1));
+    team2Card.addEventListener("click", () => handleTeamCardClick(2));
+    team1Plus.addEventListener("click", () => { team1.score++; updateTeamUI(); saveState(); });
+    team1Minus.addEventListener("click", () => { team1.score = Math.max(0, team1.score - 1); updateTeamUI(); saveState(); });
+    team2Plus.addEventListener("click", () => { team2.score++; updateTeamUI(); saveState(); });
+    team2Minus.addEventListener("click", () => { team2.score = Math.max(0, team2.score - 1); updateTeamUI(); saveState(); });
+    doubleRound1Btns.forEach((btn, idx) => btn.addEventListener("click", () => activateDoubleRound(1, idx)));
+    doubleRound2Btns.forEach((btn, idx) => btn.addEventListener("click", () => activateDoubleRound(2, idx)));
+    timerPlayBtn.addEventListener("click", toggleTimer);
     timerResetBtn.addEventListener("click", resetTimer);
-
-    settingsToggle.addEventListener("click", () => {
-      settingsPanel.classList.toggle("open");
-    });
-
-    cardScaleRange.addEventListener("input", () => {
-      prefs.cardScale = parseFloat(cardScaleRange.value);
-      applyPrefs();
-      savePrefs();
-    });
-
-    timerScaleRange.addEventListener("input", () => {
-      prefs.timerScale = parseFloat(timerScaleRange.value);
-      applyPrefs();
-      savePrefs();
-    });
-
-    timerPosBtns.forEach(btn => {
+    settingsToggle.addEventListener("click", () => settingsPanel.classList.toggle("open"));
+    cardScaleRange.addEventListener("input", (e) => { prefs.cardScale = parseFloat(e.target.value); applyPrefs(); savePrefs(); });
+    timerScaleRange.addEventListener("input", (e) => { prefs.timerScale = parseFloat(e.target.value); applyPrefs(); savePrefs(); });
+    document.querySelectorAll(".pos-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         prefs.timerPos = btn.dataset.pos;
         applyPrefs();
         savePrefs();
       });
     });
-
     resetGameBtn.addEventListener("click", resetGame);
 
-    // أسهم الكيبورد
-    window.addEventListener("keydown", (e) => {
+    // التحكم بالكيبورد
+    document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") goToNextCard(true);
       if (e.key === "ArrowLeft") goToPrevCard();
     });
 
-    // السحب بالإصبع للجوال والآيباد
+    // التحكم بالسحب (Swipe) للجوال
     let touchStartX = 0;
-    window.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    window.addEventListener("touchend", (e) => {
+    document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
       const diff = e.changedTouches[0].screenX - touchStartX;
-      if (diff < -60) goToNextCard(true);
-      if (diff > 60) goToPrevCard();
+      if (Math.abs(diff) < 55) return;
+      if (diff < 0) goToNextCard(true);
+      else goToPrevCard();
     }, { passive: true });
 
-    // التشغيل المبدئي
+    // بدء التشغيل
     loadPrefs();
-    loadState();
     applyPrefs();
+    loadState();
     updateTimerUI();
     showCurrentCard();
   </script>
