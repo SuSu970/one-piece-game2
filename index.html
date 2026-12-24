@@ -456,22 +456,172 @@
       pointer-events: auto;
     }
 
-    .reset-btn {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #f5e9d3;
-      background-color: #8b1e1e;
-      border: 3px solid #f5e9d3;
+    /* التايمر في منتصف أعلى الشاشة (قابل للتحكم بالحجم والمكان) */
+    .timer-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      --timer-scale: 1;
+      transform: translateX(-50%) scale(var(--timer-scale));
+      transform-origin: top center;
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(38, 20, 13, 0.88);
+      border: 2px solid rgba(197, 155, 95, 0.65);
       border-radius: 9999px;
-      padding: 14px 36px;
-      cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      transition: transform 0.15s ease;
+      padding: 6px 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, top 0.25s ease, bottom 0.25s ease, left 0.25s ease;
     }
 
-    .reset-btn:active {
-      transform: scale(0.94);
+    .timer-bar.pos-top-left {
+      top: 14px;
+      left: 16px;
+      transform: scale(var(--timer-scale));
+      transform-origin: top left;
+    }
+
+    .timer-bar.pos-bottom-center {
+      top: auto;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%) scale(var(--timer-scale));
+      transform-origin: bottom center;
+    }
+
+    .timer-display {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #f5e9d3;
+      min-width: 66px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-display.warning {
+      color: #fbbf24;
+    }
+
+    .timer-display.danger {
+      color: #f87171;
+      animation: timerPulse 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes timerPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .timer-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid rgba(245, 233, 211, 0.35);
+      background: rgba(197, 155, 95, 0.2);
+      color: #f5e9d3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .timer-btn:active {
+      transform: scale(0.9);
+      background: rgba(197, 155, 95, 0.45);
+    }
+
+    /* دكتا الفريقين في الأسفل (1 و 2 فقط) */
+    .teams-dock {
+      direction: ltr;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .team-deck-btn {
+      position: relative;
+      width: 84px;
+      height: 106px;
+      border-radius: 14px;
+      border: 3px solid #c59b5f;
+      background: radial-gradient(circle at center, #4a2c1d 0%, #2b1810 100%);
+      color: #f5e9d3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .team-deck-btn:active {
+      transform: scale(0.93);
+    }
+
+    .team-deck-btn.team-1 {
+      border-color: #38bdf8;
+    }
+
+    .team-deck-btn.team-2 {
+      border-color: #f87171;
+    }
+
+    .team-number {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #f5e9d3;
+    }
+
+    .team-score-badge {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .team-1 .team-score-badge {
+      background: #0284c7;
+      color: #ffffff;
+      border: 2px solid #bae6fd;
+    }
+
+    .team-2 .team-score-badge {
+      background: #b91c1c;
+      color: #ffffff;
+      border: 2px solid #fecaca;
+    }
+
+    .team-cards-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    /* إزاحة البطاقة قليلاً للأعلى لتجنب التداخل مع دكتي الفريقين */
+    .stage {
+      padding-bottom: 110px;
     }
 
     /* تكييف الشاشات الصغيرة (الجوال) */
@@ -499,12 +649,58 @@
         width: min(76vw, 310px);
         padding: 14px 14px 20px;
       }
+      .timer-bar {
+        top: 10px;
+        padding: 4px 10px;
+        gap: 6px;
+      }
+      .timer-display {
+        font-size: 1.1rem;
+        min-width: 48px;
+      }
+      .timer-btn {
+        width: 26px;
+        height: 26px;
+      }
+      .teams-dock {
+        bottom: 12px;
+        gap: 18px;
+      }
+      .team-deck-btn {
+        width: 72px;
+        height: 86px;
+      }
+      .team-number {
+        font-size: 1.65rem;
+      }
+      .stage {
+        padding-bottom: 92px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="table-surface">
     <div class="rug-pattern"></div>
+
+    <!-- التايمر في منتصف الأعلى -->
+    <div class="timer-bar" aria-label="المؤقت">
+      <span id="timerDisplay" class="timer-display">01:00</span>
+      <button id="timerPlayPause" class="timer-btn" type="button" aria-label="بدء أو إيقاف مؤقت">
+        <svg id="timerPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="timerPauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+      <button id="timerStop" class="timer-btn" type="button" aria-label="إيقاف تام وإعادة ضبط">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+        </svg>
+      </button>
+    </div>
 
     <!-- زر الإعدادات الخفيف -->
     <button id="settingsToggle" class="settings-toggle" type="button" aria-label="الإعدادات">
@@ -539,6 +735,25 @@
       </div>
 
       <div class="settings-group">
+        <label for="timerDurationRange">مدة التايمر: <span id="timerDurationValue">60</span> ثانية</label>
+        <input id="timerDurationRange" type="range" min="15" max="180" step="15" value="60" />
+      </div>
+
+      <div class="settings-group">
+        <label for="timerScaleRange">حجم التايمر: <span id="timerScaleValue">100%</span></label>
+        <input id="timerScaleRange" type="range" min="0.7" max="2.2" step="0.1" value="1" />
+      </div>
+
+      <div class="settings-group">
+        <label>مكان التايمر</label>
+        <div class="settings-row">
+          <button class="chip-btn active" data-timer-pos="top-center" type="button">أعلى الوسط</button>
+          <button class="chip-btn" data-timer-pos="top-left" type="button">أعلى اليسار</button>
+          <button class="chip-btn" data-timer-pos="bottom-center" type="button">أسفل الوسط</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
         <div class="settings-row">
           <button id="shuffleNowBtn" class="chip-btn" type="button">إعادة الجولة من البداية</button>
         </div>
@@ -551,12 +766,26 @@
     <!-- منطقة عرض البطاقة الحالية -->
     <main id="stage" class="stage"></main>
 
-    <!-- زر الانتقال في اليمين الفعلي للشاشة -->
-    <button id="tapZoneRight" class="tap-zone-right" type="button" aria-label="البطاقة التالية">
+    <!-- زر الانتقال / التخطي في اليمين الفعلي للشاشة -->
+    <button id="tapZoneRight" class="tap-zone-right" type="button" aria-label="تخطي إلى البطاقة التالية">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </button>
+
+    <!-- دكتا الفريقين في الأسفل (رقم الفريق فقط 1 و 2) -->
+    <div class="teams-dock" aria-label="دكة الفريقين">
+      <button id="team1Btn" class="team-deck-btn team-1" type="button" aria-label="إضافة البطاقة لفريق 1">
+        <span id="team1Score" class="team-score-badge">0</span>
+        <span class="team-number">1</span>
+        <span id="team1Cards" class="team-cards-count">0 كرت</span>
+      </button>
+      <button id="team2Btn" class="team-deck-btn team-2" type="button" aria-label="إضافة البطاقة لفريق 2">
+        <span id="team2Score" class="team-score-badge">0</span>
+        <span class="team-number">2</span>
+        <span id="team2Cards" class="team-cards-count">0 كرت</span>
+      </button>
+    </div>
 
     <!-- شاشة النهاية -->
     <div id="endPanel" class="end-panel">
@@ -642,15 +871,27 @@
     let deck = [];
     let currentIndex = -1;
     let isAnimating = false;
+    let skippedCards = [];
+    let team1 = { score: 0, cards: [] };
+    let team2 = { score: 0, cards: [] };
+    let inSkippedRound = false;
 
-    const STORAGE_KEY = "op_taboo_state_v1";
-    const PREFS_KEY = "op_taboo_prefs_v1";
+    const STORAGE_KEY = "op_taboo_state_v2";
+    const PREFS_KEY = "op_taboo_prefs_v2";
 
     let prefs = {
       cardScale: 1,
       deckPos: "center-left",
-      btnPos: "center-right"
+      btnPos: "center-right",
+      timerDuration: 60,
+      timerScale: 1,
+      timerPos: "top-center"
     };
+
+    // متغيرات التايمر
+    let timerSeconds = 60;
+    let timerInterval = null;
+    let timerRunning = false;
 
     const deckAnchor = document.getElementById("deckAnchor");
     const stage = document.getElementById("stage");
@@ -662,11 +903,114 @@
     const cardScaleRange = document.getElementById("cardScaleRange");
     const cardScaleValue = document.getElementById("cardScaleValue");
     const shuffleNowBtn = document.getElementById("shuffleNowBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerPlayPause = document.getElementById("timerPlayPause");
+    const timerPlayIcon = document.getElementById("timerPlayIcon");
+    const timerPauseIcon = document.getElementById("timerPauseIcon");
+    const timerStop = document.getElementById("timerStop");
+    const timerDurationRange = document.getElementById("timerDurationRange");
+    const timerDurationValue = document.getElementById("timerDurationValue");
+    const timerScaleRange = document.getElementById("timerScaleRange");
+    const timerScaleValue = document.getElementById("timerScaleValue");
+    const timerBar = document.querySelector(".timer-bar");
+    const team1Btn = document.getElementById("team1Btn");
+    const team2Btn = document.getElementById("team2Btn");
+    const team1ScoreEl = document.getElementById("team1Score");
+    const team2ScoreEl = document.getElementById("team2Score");
+    const team1CardsEl = document.getElementById("team1Cards");
+    const team2CardsEl = document.getElementById("team2Cards");
+
+    function updateTeamUI() {
+      if (team1ScoreEl) team1ScoreEl.textContent = team1.score;
+      if (team2ScoreEl) team2ScoreEl.textContent = team2.score;
+      if (team1CardsEl) team1CardsEl.textContent = `${team1.cards.length} كرت`;
+      if (team2CardsEl) team2CardsEl.textContent = `${team2.cards.length} كرت`;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      if (timerDisplay) {
+        timerDisplay.textContent = formatTime(timerSeconds);
+        timerDisplay.classList.remove("warning", "danger");
+        if (timerSeconds <= 10 && timerSeconds > 0) timerDisplay.classList.add("danger");
+        else if (timerSeconds <= 20 && timerSeconds > 10) timerDisplay.classList.add("warning");
+      }
+      if (timerPlayIcon) timerPlayIcon.style.display = timerRunning ? "none" : "block";
+      if (timerPauseIcon) timerPauseIcon.style.display = timerRunning ? "block" : "none";
+    }
+
+    function startOrPauseTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+      } else {
+        if (timerSeconds <= 0) timerSeconds = prefs.timerDuration;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerRunning = false;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function stopAndResetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      timerSeconds = prefs.timerDuration;
+      updateTimerUI();
+    }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, currentIndex }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          deck,
+          currentIndex,
+          skippedCards,
+          team1,
+          team2,
+          inSkippedRound
+        }));
       } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.currentIndex === "number") {
+            deck = Array.isArray(parsed.deck) && parsed.deck.length ? parsed.deck : [...CARDS_DATA];
+            currentIndex = parsed.currentIndex;
+            skippedCards = Array.isArray(parsed.skippedCards) ? parsed.skippedCards : [];
+            team1 = parsed.team1 || { score: 0, cards: [] };
+            team2 = parsed.team2 || { score: 0, cards: [] };
+            inSkippedRound = !!parsed.inSkippedRound;
+            updateTeamUI();
+            return;
+          }
+        }
+      } catch (e) {}
+      deck = [...CARDS_DATA];
+      currentIndex = -1;
+      skippedCards = [];
+      team1 = { score: 0, cards: [] };
+      team2 = { score: 0, cards: [] };
+      inSkippedRound = false;
+      updateTeamUI();
     }
 
     function loadState() {
@@ -730,6 +1074,22 @@
       if (cardScaleRange) cardScaleRange.value = prefs.cardScale;
       if (cardScaleValue) cardScaleValue.textContent = `${Math.round(prefs.cardScale * 100)}%`;
 
+      if (timerDurationRange) timerDurationRange.value = prefs.timerDuration;
+      if (timerDurationValue) timerDurationValue.textContent = prefs.timerDuration;
+
+      if (timerBar) {
+        timerBar.style.setProperty("--timer-scale", prefs.timerScale || 1);
+        timerBar.classList.remove("pos-top-left", "pos-bottom-center");
+        if (prefs.timerPos === "top-left") timerBar.classList.add("pos-top-left");
+        if (prefs.timerPos === "bottom-center") timerBar.classList.add("pos-bottom-center");
+      }
+      if (timerScaleRange) timerScaleRange.value = prefs.timerScale || 1;
+      if (timerScaleValue) timerScaleValue.textContent = `${Math.round((prefs.timerScale || 1) * 100)}%`;
+
+      document.querySelectorAll("[data-timer-pos]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.timerPos === (prefs.timerPos || "top-center"));
+      });
+
       document.querySelectorAll("[data-deck-pos]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.deckPos === prefs.deckPos);
       });
@@ -737,26 +1097,108 @@
         btn.classList.toggle("active", btn.dataset.btnPos === prefs.btnPos);
       });
     }
+    // الانتقال إلى الكرت التالي (مع حفظ الكرت الحالي في المتخطاة إذا كان skip = true)
+    function goToNextCard(isSkip = true) {
+      if (isAnimating) return;
 
-    // رسم دكة البطاقات المتبقية
+      const existingCard = stage ? stage.querySelector(".game-card") : null;
+
+      // إضافة الكرت الحالي لقائمة المتخطاة عند الضغط على زر السهم (تخطي)
+      if (isSkip && currentIndex >= 0 && currentIndex < deck.length) {
+        skippedCards.push(deck[currentIndex]);
+      }
+
+      if (currentIndex + 1 >= deck.length) {
+        // إذا انتهت الأسئلة الأساسية وتوجد كروت تم تخطيها، أعد عرضها الآن تلقائياً
+        if (skippedCards.length > 0) {
+          deck = [...skippedCards];
+          skippedCards = [];
+          currentIndex = -1;
+          inSkippedRound = true;
+          goToNextCard(false);
+          return;
+        }
+
+        if (existingCard) {
+          isAnimating = true;
+          existingCard.classList.add("exiting");
+          setTimeout(() => {
+            existingCard.remove();
+            if (endPanel) endPanel.classList.add("visible");
+            if (tapZoneRight) tapZoneRight.classList.add("hidden");
+            isAnimating = false;
+          }, 340);
+        } else {
+          if (endPanel) endPanel.classList.add("visible");
+          if (tapZoneRight) tapZoneRight.classList.add("hidden");
+        }
+        saveState();
+        renderDeck();
+        return;
+      }
+
+      isAnimating = true;
+      currentIndex++;
+      saveState();
+      renderDeck();
+
+      const nextCardData = deck[currentIndex];
+      const nextCardEl = createCardElement(nextCardData);
+
+      if (existingCard) {
+        existingCard.classList.add("exiting");
+        setTimeout(() => {
+          existingCard.remove();
+        }, 340);
+      }
+
+      if (stage) stage.appendChild(nextCardEl);
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 420);
+    }
+
+    // منح البطاقة الحالية للفريق 1 أو 2 واحتساب النقاط
+    function awardCardToTeam(teamNumber) {
+      if (isAnimating || currentIndex < 0 || currentIndex >= deck.length) return;
+
+      const cardData = deck[currentIndex];
+      const team = teamNumber === 1 ? team1 : team2;
+      team.cards.push(cardData);
+
+      if (cardData.type === "double") {
+        team.score = team.score * 2;
+      } else if (cardData.type === "special") {
+        team.score += 2;
+      } else {
+        team.score += 1;
+      }
+
+      updateTeamUI();
+      saveState();
+      goToNextCard(false);
+    }
+
+    // رسم دكة البطاقات المتبقية على اليسار مع شعار البطاقة على الطبقة العلوية
     function renderDeck() {
       if (!deckAnchor) return;
       deckAnchor.innerHTML = "";
-      const remaining = deck.length - (currentIndex + 1);
-      const visibleLayers = Math.min(Math.max(remaining, 0), 6);
+      const remaining = Math.max(0, deck.length - (currentIndex + 1));
+      const layers = Math.min(remaining, 6);
 
-      for (let i = 0; i < visibleLayers; i++) {
+      for (let i = 0; i < layers; i++) {
         const cardBack = document.createElement("div");
         cardBack.className = "deck-card";
-        const offset = (visibleLayers - 1 - i) * 3;
+        const offset = (layers - 1 - i) * 3;
         cardBack.style.transform = `translate(${-offset}px, ${-offset}px)`;
 
-        // إضافة الشعار على الطبقة العلوية فقط من الدكة
-        if (i === visibleLayers - 1) {
+        // إضافة الشعار على الطبقة العلوية فقط
+        if (i === layers - 1) {
           const logo = document.createElement("img");
           logo.src = "logo.png";
-          logo.className = "deck-logo";
           logo.alt = "";
+          logo.className = "deck-logo";
           logo.onerror = () => logo.remove();
           cardBack.appendChild(logo);
         }
@@ -890,7 +1332,13 @@
     function resetGame() {
       deck = [...CARDS_DATA];
       currentIndex = -1;
+      skippedCards = [];
+      team1 = { score: 0, cards: [] };
+      team2 = { score: 0, cards: [] };
+      inSkippedRound = false;
       isAnimating = false;
+      stopAndResetTimer();
+      updateTeamUI();
       saveState();
       const existingCard = stage ? stage.querySelector(".game-card") : null;
       if (existingCard) existingCard.remove();
@@ -900,24 +1348,41 @@
     }
 
     // ربط الأحداث
-    if (tapZoneRight) tapZoneRight.addEventListener("click", goToNextCard);
+    if (tapZoneRight) tapZoneRight.addEventListener("click", () => goToNextCard(true));
     if (deckAnchor) deckAnchor.addEventListener("click", goToPreviousCard);
     if (resetBtn) resetBtn.addEventListener("click", resetGame);
+    if (timerPlayPause) timerPlayPause.addEventListener("click", startOrPauseTimer);
+    if (timerStop) timerStop.addEventListener("click", stopAndResetTimer);
+    if (team1Btn) team1Btn.addEventListener("click", () => awardCardToTeam(1));
+    if (team2Btn) team2Btn.addEventListener("click", () => awardCardToTeam(2));
 
-    if (settingsToggle && settingsPanel) {
-      settingsToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        settingsPanel.classList.toggle("open");
+    if (timerDurationRange) {
+      timerDurationRange.addEventListener("input", (e) => {
+        prefs.timerDuration = parseInt(e.target.value, 10);
+        if (timerDurationValue) timerDurationValue.textContent = prefs.timerDuration;
+        if (!timerRunning) {
+          timerSeconds = prefs.timerDuration;
+          updateTimerUI();
+        }
+        savePrefs();
       });
     }
 
-    if (cardScaleRange) {
-      cardScaleRange.addEventListener("input", (e) => {
-        prefs.cardScale = parseFloat(e.target.value);
+    if (timerScaleRange) {
+      timerScaleRange.addEventListener("input", (e) => {
+        prefs.timerScale = parseFloat(e.target.value);
         applyPrefs();
         savePrefs();
       });
     }
+
+    document.querySelectorAll("[data-timer-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        prefs.timerPos = btn.dataset.timerPos;
+        applyPrefs();
+        savePrefs();
+      });
+    });
 
     document.querySelectorAll("[data-deck-pos]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -995,6 +1460,8 @@
 
     // تهيئة الإعدادات والحالة عند التحميل
     loadPrefs();
+    timerSeconds = prefs.timerDuration;
+    updateTimerUI();
     loadState();
     renderDeck();
 
