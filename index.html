@@ -167,26 +167,6 @@
       animation: drawFromDeck 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* شعار الخلفية (Watermark) باللون الأبيض الخفيف */
-    .card-watermark {
-      position: absolute;
-      top: 62%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68%;
-      max-width: 210px;
-      height: auto;
-      opacity: 0.38;
-      filter: brightness(0) invert(1);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .game-card > *:not(.card-watermark) {
-      position: relative;
-      z-index: 1;
-    }
-
     .game-card.returning {
       animation: returnToDeck 0.3s ease-in forwards;
     }
@@ -775,15 +755,15 @@
 
     <!-- دكتا الفريقين في الأسفل (رقم الفريق فقط 1 و 2) -->
     <div class="teams-dock" aria-label="دكة الفريقين">
+    /* دكتا الفريقين في الأسفل (رقم الفريق فقط 1 و 2) */
+    <div class="teams-dock" aria-label="دكة الفريقين">
       <button id="team1Btn" class="team-deck-btn team-1" type="button" aria-label="إضافة البطاقة لفريق 1">
         <span id="team1Score" class="team-score-badge">0</span>
         <span class="team-number">1</span>
-        <span id="team1Cards" class="team-cards-count">0 كرت</span>
       </button>
       <button id="team2Btn" class="team-deck-btn team-2" type="button" aria-label="إضافة البطاقة لفريق 2">
         <span id="team2Score" class="team-score-badge">0</span>
         <span class="team-number">2</span>
-        <span id="team2Cards" class="team-cards-count">0 كرت</span>
       </button>
     </div>
 
@@ -917,14 +897,10 @@
     const team2Btn = document.getElementById("team2Btn");
     const team1ScoreEl = document.getElementById("team1Score");
     const team2ScoreEl = document.getElementById("team2Score");
-    const team1CardsEl = document.getElementById("team1Cards");
-    const team2CardsEl = document.getElementById("team2Cards");
 
     function updateTeamUI() {
       if (team1ScoreEl) team1ScoreEl.textContent = team1.score;
       if (team2ScoreEl) team2ScoreEl.textContent = team2.score;
-      if (team1CardsEl) team1CardsEl.textContent = `${team1.cards.length} كرت`;
-      if (team2CardsEl) team2CardsEl.textContent = `${team2.cards.length} كرت`;
     }
 
     function formatTime(sec) {
@@ -1218,13 +1194,6 @@
       card.style.setProperty("--start-y", offset.y);
       card.style.setProperty("--card-scale", prefs.cardScale);
 
-      const watermark = document.createElement("img");
-      watermark.src = "logo.jpg";
-      watermark.alt = "";
-      watermark.className = "card-watermark";
-      watermark.onerror = () => watermark.remove();
-      card.appendChild(watermark);
-
       if (data.type === "special" || data.type === "double") {
         const badge = document.createElement("div");
         badge.className = "card-badge";
@@ -1355,6 +1324,21 @@
     if (timerStop) timerStop.addEventListener("click", stopAndResetTimer);
     if (team1Btn) team1Btn.addEventListener("click", () => awardCardToTeam(1));
     if (team2Btn) team2Btn.addEventListener("click", () => awardCardToTeam(2));
+
+    if (settingsToggle && settingsPanel) {
+      settingsToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsPanel.classList.toggle("open");
+      });
+    }
+
+    if (cardScaleRange) {
+      cardScaleRange.addEventListener("input", (e) => {
+        prefs.cardScale = parseFloat(e.target.value);
+        applyPrefs();
+        savePrefs();
+      });
+    }
 
     if (timerDurationRange) {
       timerDurationRange.addEventListener("input", (e) => {
