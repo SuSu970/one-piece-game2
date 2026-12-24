@@ -270,6 +270,54 @@
       border-bottom: none;
     }
 
+    /* تمييز البطاقات الخاصة (نقطتان) */
+    .game-card.card-special {
+      border-color: #b8860b;
+      box-shadow:
+        0 20px 45px rgba(184, 134, 11, 0.35),
+        inset 0 0 28px rgba(184, 134, 11, 0.22);
+    }
+
+    .game-card.card-special .card-header {
+      background: linear-gradient(135deg, #9a6b06, #c9971c);
+      color: #fffdf5;
+    }
+
+    /* تمييز البطاقات الخاصة جداً (تدبيل النقاط الحالية) */
+    .game-card.card-double {
+      border-color: #6b21a8;
+      box-shadow:
+        0 20px 50px rgba(107, 33, 168, 0.45),
+        0 0 0 3px #f59e0b,
+        inset 0 0 28px rgba(107, 33, 168, 0.16);
+    }
+
+    .game-card.card-double .card-header {
+      background: linear-gradient(135deg, #581c87, #7e22ce);
+      color: #fef3c7;
+    }
+
+    /* شارة صغيرة فوق الشريط العلوي للبطاقات الخاصة */
+    .card-badge {
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .game-card.card-special .card-badge {
+      background: #b8860b;
+      color: #fff;
+    }
+
+    .game-card.card-double .card-badge {
+      background: #f59e0b;
+      color: #3b0764;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
     /* زر التنقل مثبت في اليمين الفعلي للشاشة */
     .tap-zone-right {
       direction: ltr;
@@ -524,7 +572,7 @@
       { target: "دراكول ميهوك", forbidden: ["سياف", "أقوى", "عين الصقر", "يورو", "شيتشيبوكاي"] },
       { target: "إنيس لوبي", forbidden: ["عدالة", "حكومة", "قضاء", "علم", "روبين"] },
       { target: "غوينغ ميري", forbidden: ["خشب", "رأس", "حرق", "طاقم لوفي", "سفينة"] },
-      { target: "البونيغليف", forbidden: ["حجر", "أحمر", "تاريخ", "لغة", "روبين"] },
+      { target: "البونيغليف", forbidden: ["حجر", "أحمر", "تاريخ", "لغة", "روبين"], type: "double" },
       { target: "سير كروكودايل", forbidden: ["رمل", "خطاف", "صحراء", "باروك", "ألاباستا"] },
       { target: "موراكوموغيري", forbidden: ["وايت بيرد", "ناغيناتا", "زلزال", "بحر", "مارينفورد"] },
       { target: "بلاد وانو", forbidden: ["ساموراي", "كايدو", "مغلقة", "شلال", "زورو"] },
@@ -535,8 +583,8 @@
       { target: "نيداي كيتيتسو", forbidden: ["ملعون", "زورو", "لوفي", "غلاف", "حظ"] },
       { target: "سكاي بيا", forbidden: ["سحاب", "إينيل", "ذهب", "جرس", "سفينة"] },
       { target: "بون كلاي", forbidden: ["بجعة", "تضحية", "وجه", "صداقة", "سجن"] },
-      { target: "مملكة ألاباستا", forbidden: ["صحراء", "فيفي", "كروكودايل", "مطر", "رمل"] },
-      { target: "سيلفرز رايلي", forbidden: ["ملك الظلام", "روجر", "هاكي", "سباحة", "شابوندي"] },
+      { target: "مملكة ألاباستا", forbidden: ["صحراء", "فيفي", "كروكودايل", "مطر", "رمل"], type: "special" },
+      { target: "سيلفرز رايلي", forbidden: ["ملك الظلام", "روجر", "هاكي", "سباحة", "شابوندي"], type: "double" },
       { target: "شيكي الأسد الذهبي", forbidden: ["طفو", "قدمين", "إمبل داون", "روجر", "سيفين"] },
       { target: "فيفر كارد", forbidden: ["ورقة", "حياة", "إيس", "حرق", "اتجاه"] },
       { target: "بانك هازارد", forbidden: ["نار", "جليد", "أوكيجي", "أكاينو", "سيزار"] },
@@ -552,7 +600,7 @@
       { target: "ماركو العنقاء", forbidden: ["نار زرقاء", "طائر", "شفاء", "قائد", "لحية"] },
       { target: "سلاح بلوتون", forbidden: ["أسلحة", "قديمة", "سفينة", "مخطط", "فرانكي"] },
       { target: "ثاوزند ساني", forbidden: ["أسد", "فرانكي", "كولا", "خشب", "طاقم"] },
-      { target: "دونكيهوتي دوفلامينغو", forbidden: ["خيوط", "دريسروزا", "تينريوبيتو", "نظارات", "جوكر"] },
+      { target: "دونكيهوتي دوفلامينغو", forbidden: ["خيوط", "دريسروزا", "تينريوبيتو", "نظارات", "جوكر"], type: "special" },
       { target: "أوهارا", forbidden: ["شجرة", "باستر كول", "علماء", "كتب", "روبين"] },
       { target: "بورتغاس دي إيس", forbidden: ["نار", "أخ", "لوفي", "قبعة", "إعدام"] },
       { target: "وادو إيتشيمونجي", forbidden: ["أبيض", "كوينا", "زورو", "فم", "عهد"] },
@@ -570,7 +618,7 @@
       { target: "إينيل", forbidden: ["برق", "سماء", "طبل", "قمر", "ذهب"] },
       { target: "باراتي", forbidden: ["مطعم", "زيف", "سمكة", "سانجي", "كريغ"] },
       { target: "لوغ تاون", forbidden: ["إعدام", "روجر", "منصة", "برق", "بداية"] },
-      { target: "كينغ (ألبير)", forbidden: ["لوناريا", "نار", "جناح", "كايدو", "قناع"] },
+      { target: "كينغ (ألبير)", forbidden: ["لوناريا", "نار", "جناح", "كايدو", "قناع"], type: "special" },
       { target: "كابوتو", forbidden: ["مقلاع", "أوسوب", "خنفساء", "إنيس لوبي", "تصويب"] },
       { target: "أرخبيل هول كيك", forbidden: ["بيغ مام", "حلوى", "سانجي", "زفاف", "كاتاكوري"] },
       { target: "روب لوتشي", forbidden: ["فهد", "حمامة", "CP9", "روبين", "عدالة"] },
@@ -588,7 +636,7 @@
       { target: "ماريجوا", forbidden: ["أرض مقدسة", "تينريوبيتو", "ريد لاين", "غوروسي", "حكومة"] },
       { target: "سانداي كيتيتسو", forbidden: ["رمي", "ذراع", "حظ", "زورو", "لوغ تاون"] },
       { target: "مونكي دي غارب", forbidden: ["جد", "بحرية", "بطل", "قبضة", "لوفي"] },
-      { target: "روكس دي زيبيك", forbidden: ["كابتن", "كايدو", "لحية", "فالي", "محظور"] }
+      { target: "روكس دي زيبيك", forbidden: ["كابتن", "كايدو", "لحية", "فالي", "محظور"], type: "special" }
     ];
 
     let deck = [];
@@ -721,6 +769,8 @@
     function createCardElement(data) {
       const card = document.createElement("div");
       card.className = "game-card";
+      if (data.type === "special") card.classList.add("card-special");
+      if (data.type === "double") card.classList.add("card-double");
       const offset = getDeckOriginOffsets();
       card.style.setProperty("--start-x", offset.x);
       card.style.setProperty("--start-y", offset.y);
@@ -732,6 +782,13 @@
       watermark.className = "card-watermark";
       watermark.onerror = () => watermark.remove();
       card.appendChild(watermark);
+
+      if (data.type === "special" || data.type === "double") {
+        const badge = document.createElement("div");
+        badge.className = "card-badge";
+        badge.textContent = data.type === "double" ? "تدبيل نقاطك الحالية ★" : "سؤال خاص - نقطتان";
+        card.appendChild(badge);
+      }
 
       const header = document.createElement("div");
       header.className = "card-header";
@@ -902,6 +959,39 @@
         goToPreviousCard();
       }
     });
+
+    // دعم السحب بالإصبع (Swipe) للجوال والآيباد
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener("touchstart", (e) => {
+      if (settingsPanel && settingsPanel.classList.contains("open")) return;
+      if (e.target.closest("#settingsToggle") || e.target.closest("#settingsPanel")) return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (settingsPanel && settingsPanel.classList.contains("open")) return;
+      if (e.target.closest("#settingsToggle") || e.target.closest("#settingsPanel")) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+
+      // التأكد أن الحركة أفقية وبمسافة كافية لتجنب اللمس العشوائي
+      if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        if (diffX < 0) {
+          // سحب لليسار -> البطاقة التالية
+          if (tapZoneRight && !tapZoneRight.classList.contains("hidden")) {
+            goToNextCard();
+          }
+        } else {
+          // سحب لليمين -> البطاقة السابقة
+          goToPreviousCard();
+        }
+      }
+    }, { passive: true });
 
     // تهيئة الإعدادات والحالة عند التحميل
     loadPrefs();
